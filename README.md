@@ -1,3 +1,3 @@
-# Goal Ledger 2.0
+# 目标账本 V8.1
 
-Public runtime files only; source is private. The ledger stays in the browser by default. Users can enable encrypted backups and an optional readable summary in their own private repository. Includes responsive overview, transaction filters and expense category proportions.
+此仓库用于发布目标账本网页。账本默认保存在本机，可在「账本 → 备份与导入」中设置加密备份。

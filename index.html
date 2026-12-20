@@ -1,13 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5LuqeB306UjYkF0/y7PJGZhbn37z1cvJ/vSKebfEyAw=' 'sha256-CSaDiyMi6ZAhE/Dw5gZjwSlFsYwtoz4eVsAniA8Ztek='; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="goal-ledger-release" content="v8-20261220">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<link rel="icon" href="./icon.svg">
-<title>目标账本 · V8</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BI0ZOfywAJwwhGKFzxhgB28NeqYmOs+NbIbInKKMvbQ=' 'sha256-NY5J8oWJd701Qk4pDyMCX/0+iqmdhO7brKXR97Dz+Hc=' 'sha256-CSaDiyMi6ZAhE/Dw5gZjwSlFsYwtoz4eVsAniA8Ztek='; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="goal-ledger-release" content="v8-canonical-preview"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><title>目标账本 · V8</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#211e25;--sub:#726e79;--accent:#e45322;--paper:#faf7f6;--shade:0 5px 13px #37263a0d,0 1px 3px #37263a0b;--glass:inset 0 1px 1px #fffe,0 7px 22px #362e4b16}
@@ -549,7 +544,10 @@ dialog:has(#cloud8){overflow-y:auto;overscroll-behavior:contain;padding-bottom:m
 </style></head><body>
 <main id="app"></main><dialog id="modal"></dialog><div id="toast" role="status" hidden></div>
 <script type="application/json" id="snapshot">{}</script>
-<script>
+<script>var Compat=(()=>{var le=Object.defineProperty;var st=Object.getOwnPropertyDescriptor;var ct=Object.getOwnPropertyNames;var dt=Object.prototype.hasOwnProperty;var lt=(t,e)=>{for(var n in e)le(t,n,{get:e[n],enumerable:!0})},ut=(t,e,n,a)=>{if(e&&typeof e=="object"||typeof e=="function")for(let i of ct(e))!dt.call(t,i)&&i!==n&&le(t,i,{get:()=>e[i],enumerable:!(a=st(e,i))||a.enumerable});return t};var ft=t=>ut(le({},"__esModule",{value:!0}),t);var zt={};lt(zt,{applyCanonical:()=>ot,commitCanonical:()=>jt,connectCanonical:()=>Ft,lockCanonical:()=>_t,openCanonicalCloud:()=>Kt,previewCanonicalCloud:()=>$t,publishCanonicalCloud:()=>Lt,readCanonical:()=>W,readConnection:()=>de,restoreCanonicalCloud:()=>qt,updateConnection:()=>Gt});var mt=["credit-card","huabei"],je={"credit-card":"\u4FE1\u7528\u5361",huabei:"\u82B1\u5457"},pt={"credit-card":{enabled:!1,statementDay:25,dueDay:15},huabei:{enabled:!1,statementDay:1,dueDay:10}},Ke="\u5206\u671F\u624B\u7EED\u8D39",P=t=>Number.isSafeInteger(t)&&t>=0&&t<=1e11,Pe=t=>Number.isInteger(t)&&t>=1&&t<=31,Q=t=>t==="credit-card"||t==="huabei",fe=t=>typeof t=="string"&&/^custom-[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/.test(t);function X(t,e){return Q(e)||fe(e)&&Object.hasOwn(t.creditSettings??{},e)}function me(t){return[...mt,...Object.keys(t.creditSettings??{}).filter(fe)]}function K(t,e){return Q(e)?je[e]:t.creditSettings?.[e]?.name??"\u672A\u77E5\u4FE1\u7528\u8D26\u6237"}var ue=t=>t.normalize("NFKC").trim().toLowerCase();function gt(t,e){let n=v(t),a=new Set([...Object.values(je),...n.map(i=>i.name),"\u73B0\u91D1","\u9910\u8865"].map(ue));for(let[i,r]of Object.entries(e??{})){if(Q(i))continue;if(!fe(i)||n.some(s=>s.id===i))return"\u4FE1\u7528\u652F\u4ED8\u6807\u8BC6\u65E0\u6548\u6216\u4E0E\u666E\u901A\u8D26\u6237\u51B2\u7A81";let c=r?.name;if(typeof c!="string"||!c.trim()||c!==c.trim()||c.length>20||/[\p{Cc}\p{Cf}]/u.test(c))return"\u8BF7\u8F93\u5165 1 \u81F3 20 \u4E2A\u5B57\u7B26\u7684\u4FE1\u7528\u652F\u4ED8\u540D\u79F0";if(a.has(ue(c)))return"\u300C"+c+"\u300D\u5DF2\u662F\u8D26\u6237\u540D\u79F0\uFF0C\u8BF7\u6362\u4E00\u4E2A\u540D\u79F0\u6216\u542F\u7528\u5DF2\u6709\u8D26\u6237";a.add(ue(c))}return""}var Z=(t,e)=>t+":"+e.slice(0,7);function pe(t,e){let n=t.creditSettings?.[e]??(Q(e)?pt[e]:void 0);if(!n)throw new Error("\u4FE1\u7528\u8D26\u6237\u4E0D\u5B58\u5728\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9");return{...n}}function ge(t){let e=new Map,n=new Map;for(let a of t){if(!a.creditRefundOf||!a.creditMethod)continue;let i=a.amount;for(let r of a.creditAdjustments??[])e.set(r.allocationId,(e.get(r.allocationId)??0)+r.amount),i-=r.amount;n.set(a.creditMethod,(n.get(a.creditMethod)??0)+i)}return{byAllocation:e,available:n}}function he(t,e,n){let a=t.bills.filter(i=>i.creditMethod===e).reduce((i,r)=>i+(r.creditBalanceApplied??0),0);return(n.get(e)??0)-a}function ye(t,e){let{byAllocation:n,available:a}=ge(t.entries),i=new Map(me(t).map(s=>[s,he(t,s,a)])),r=new Map(t.bills.flatMap(s=>s.creditMethod&&s.creditStatementDate?[[Z(s.creditMethod,s.creditStatementDate),s]]:[])),c=new Map;for(let s of t.entries){let o=s.creditMethod;if(!(!o||e&&o!==e))for(let f of s.creditSchedule??[]){let{statementDate:y,dueDate:l}=f,m=Z(o,y),d=c.get(m);d||(d={method:o,statementDate:y,dueDate:l,principal:0,fee:0,total:0,payableOnConfirmation:0,refunds:0,items:[],bill:r.get(m)},c.set(m,d));let u=n.get(f.id)??0,p=f.amount-u;d.principal+=p,d.fee+=f.fee,d.total+=p+f.fee,d.refunds+=u,d.items.push({entry:s,allocation:f,amount:p,fee:f.fee})}}for(let s of c.values())s.total-=s.bill?.creditBalanceApplied??0,s.payableOnConfirmation=s.bill?s.total:Math.max(0,s.total-(i.get(s.method)??0));return[...c.values()].sort((s,o)=>s.statementDate.localeCompare(o.statementDate))}function ht(t,e){return new Map(ye(t,e).map(n=>[n.statementDate.slice(0,7),n]))}function Oe(t,e,n){if(n)return{statementDate:n.statementDate,dueDate:n.dueDate};let a=B(t+"-01",0,e.statementDay),i=B(a,0,e.dueDay),r=i>a?i:B(a,1,e.dueDay);return{statementDate:a,dueDate:r}}function yt(t,e,n,a,i,r){let c=be(t,e,a,"free"),s=Math.floor(n/e),o=a.slice(0,7);return c.map(({id:f,amount:y},l)=>{let m=r.get(o),d=Oe(o,i,m);for(;m?.bill||d.statementDate<a;)o=B(o+"-01",1).slice(0,7),m=r.get(o),d=Oe(o,i,m);return o=B(o+"-01",1).slice(0,7),{id:f,amount:y,fee:l===e-1?n-s*(e-1):s,...d}})}function wt(t,e,n,a,i){return{id:G(),kind:"expense",name:K(t,e)+"\u5206\u671F\u624B\u7EED\u8D39",category:Ke,amount:a,date:i,creditMethod:e,creditFeeOf:n}}function V(t,e,{periods:n=1,fee:a=0}={}){if(!X(t,e.creditMethod))throw new Error("\u8BF7\u9009\u62E9\u6709\u6548\u7684\u4FE1\u7528\u652F\u4ED8\u65B9\u5F0F");let i=pe(t,e.creditMethod);if(!i.enabled)throw new Error("\u8BF7\u5148\u5728\u8BBE\u7F6E\u4E2D\u542F\u7528"+K(t,e.creditMethod));if(e.kind!=="expense"||e.accountId!==void 0||e.fundGoalId||e.transferId||e.creditSchedule||e.creditRefundOf||e.creditAdjustments||e.creditFeeOf)throw new Error("\u4FE1\u7528\u6D88\u8D39\u9700\u4F7F\u7528\u72EC\u7ACB\u7684\u4FE1\u7528\u652F\u4ED8\u65B9\u5F0F");if(!P(e.amount)||e.amount<=0||!P(a)||!P(e.amount+a))throw new Error("\u8BF7\u8F93\u5165\u6709\u6548\u7684\u4FE1\u7528\u6D88\u8D39\u91D1\u989D\u548C\u624B\u7EED\u8D39");if(!C(e.date)||e.date>R())throw new Error("\u8BF7\u9009\u62E9\u6709\u6548\u4E14\u4E0D\u665A\u4E8E\u4ECA\u5929\u7684\u6D88\u8D39\u65E5\u671F");if(a>0&&n<2)throw new Error("\u5206\u671F\u624B\u7EED\u8D39\u9700\u8981\u81F3\u5C11\u4E24\u671F");let r=yt(e.amount,n,a,e.date,i,ht(t,e.creditMethod)),c={...e,name:e.name.trim(),category:e.category??e.name,note:e.note?.trim(),creditSchedule:r},s=a>0?[...t.entries,c,wt(t,e.creditMethod,c.id,a,e.date)]:[...t.entries,c];return M({...t,entries:s})}function Fe(t,e,n,a){let i=ye(t,e).find(s=>s.statementDate===n);if(!i)throw new Error("\u672C\u671F\u6CA1\u6709\u53EF\u6838\u5BF9\u7684\u4FE1\u7528\u6D88\u8D39");if(i.bill)throw new Error("\u8BE5\u671F\u8D26\u5355\u5DF2\u786E\u8BA4\uFF0C\u8BF7\u5237\u65B0\u540E\u67E5\u770B");if(i.statementDate>R())throw new Error("\u5230\u8FBE\u8D26\u5355\u65E5\u540E\u624D\u53EF\u786E\u8BA4\u8D26\u5355");if(a!==void 0&&i.payableOnConfirmation!==a)throw new Error("\u8D26\u5355\u91D1\u989D\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u91CD\u65B0\u6838\u5BF9\u540E\u786E\u8BA4");let r=i.total-i.payableOnConfirmation,c={id:G(),kind:"single",name:K(t,e)+" "+n.slice(0,7)+"\u8D26\u5355",principal:i.principal+i.refunds,creditMethod:e,creditStatementDate:n,creditConfirmedOn:R(),creditBalanceApplied:r,installments:[{id:G(),amount:i.total+i.refunds,dueDate:i.dueDate,paid:0,creditReduction:i.refunds+r}]};return M({...t,bills:[...t.bills,c]})}function bt(t){return t.incomeSources.filter(e=>e.frequency==="monthly"&&/工资|薪(?:资|水|酬)|月薪|salary/i.test(e.name)).sort((e,n)=>Number(n.enabled&&!n.uncertain)-Number(e.enabled&&!e.uncertain)||n.amount-e.amount)[0]}function St(t,e=R()){let n=bt(t);if(!n?.enabled||n.uncertain)return null;let a=n.day,i=e.slice(0,7)+"-01",r=B(i,0,a);return r>e?r:B(i,1,a)}function ee(t,e=R()){let n=ye(t),{available:a}=ge(t.entries),i=St(t,e),r=new Date(e+"T00:00:00Z");r.setUTCDate(r.getUTCDate()+30);let c=i??r.toISOString().slice(0,10),s=[],o=0;for(let m of t.bills)if(!m.archived)for(let d of m.installments){let u=$(d);u&&(d.dueDate?s.push({kind:"confirmed",bill:m,item:d,amount:u,dueDate:d.dueDate}):o+=u)}let f=s.filter(m=>m.dueDate<c),y=f.reduce((m,d)=>m+d.amount,0),l=me(t).map(m=>{let d=n.filter(g=>g.method===m&&!g.bill),u=d.reduce((g,I)=>g+I.total,0),S=t.bills.filter(g=>g.creditMethod===m).reduce((g,I)=>g+we(I),0),b=he(t,m,a),w=f.reduce((g,I)=>g+(I.kind==="confirmed"&&I.bill.creditMethod===m?I.amount:0),0),E=b,x=0;for(let g of d.sort((I,h)=>I.dueDate.localeCompare(h.dueDate))){let I=Math.min(E,g.total);E-=I;let h=g.total-I;if(!h)continue;let N={kind:"estimate",method:m,label:K(t,m),statementDate:g.statementDate,dueDate:g.dueDate,amount:h};s.push(N),!(g.dueDate>=c)&&(f.push(N),x+=h)}return{method:m,unbilled:u,billed:S,creditBalance:b,dueBeforePayday:w,unbilledDueBeforePayday:x,total:S+Math.max(0,u-b)}});return{unbilled:l.reduce((m,d)=>m+d.unbilled,0),billed:l.reduce((m,d)=>m+d.billed,0),creditBalance:l.reduce((m,d)=>m+d.creditBalance,0),total:l.reduce((m,d)=>m+d.total,0),methods:l,nextPayday:i,cutoff:c,undated:o,scheduled:s.sort((m,d)=>m.dueDate.localeCompare(d.dueDate)),payments:f.sort((m,d)=>m.dueDate.localeCompare(d.dueDate)),dueBeforePayday:y,unbilledDueBeforePayday:l.reduce((m,d)=>m+d.unbilledDueBeforePayday,0)}}function _e(t,e){let n=d=>{throw new Error("\u4FE1\u7528\u652F\u4ED8\u6570\u636E\u65E0\u6548\uFF1A"+d)};if(t.creditSettings!==void 0){(!t.creditSettings||typeof t.creditSettings!="object"||Array.isArray(t.creditSettings))&&n("\u8D26\u5355\u8BBE\u7F6E\u683C\u5F0F\u9519\u8BEF");let d=gt(t,t.creditSettings);d&&n(d);for(let[u,p]of Object.entries(t.creditSettings))(!X(t,u)||!p||typeof p.enabled!="boolean"||!Pe(p.statementDay)||!Pe(p.dueDay))&&n("\u8D26\u5355\u65E5\u548C\u8FD8\u6B3E\u65E5\u9700\u57281\u81F331\u4E4B\u95F4")}let a=new Set(e),i=new Map,r=new Map,c=new Map,s=new Map,o=new Map;for(let d of t.entries){let{creditMethod:u,creditSchedule:p,creditRefundOf:S,creditFeeOf:b,creditAdjustments:w}=d,E=[p,S,b].filter(h=>h!==void 0).length;if(u===void 0){(E||w!==void 0)&&n("\u4FE1\u7528\u6D41\u6C34\u7F3A\u5C11\u652F\u4ED8\u65B9\u5F0F");continue}if((!X(t,u)||d.kind!=="expense"||d.accountId!==void 0||E!==1||[d.goalId,d.sourceId,d.period,d.transferId,d.billId,d.installmentId,d.fundGoalId].some(h=>h!==void 0)||S===void 0&&w!==void 0)&&n("\u4FE1\u7528\u6D41\u6C34\u542B\u8D26\u6237\u3001\u8FD8\u6B3E\u6216\u5173\u8054\u51B2\u7A81"),b!==void 0&&((!b||typeof b!="string"||o.has(b)||d.category!==Ke)&&n("\u5206\u671F\u624B\u7EED\u8D39\u5173\u8054\u9519\u8BEF"),o.set(b,d)),p===void 0)continue;(!Array.isArray(p)||!p.length||p.length>600)&&n("\u4FE1\u7528\u6D88\u8D39\u7684\u5206\u671F\u660E\u7EC6\u7F3A\u5931");let x=0,g=0,I="";for(let h of p){(!h||typeof h.id!="string"||!h.id||a.has(h.id)||!P(h.amount)||h.amount<=0||!P(h.fee)||!C(h.statementDate)||!C(h.dueDate)||h.statementDate<d.date||h.dueDate<=h.statementDate||h.statementDate.slice(0,7)<=I)&&n("\u4FE1\u7528\u6D88\u8D39\u7684\u5206\u671F\u91D1\u989D\u3001\u8D26\u5355\u65E5\u6216\u8FD8\u6B3E\u65E5\u9519\u8BEF");let N=Z(u,h.statementDate),j=c.get(N);j?((j.statementDate!==h.statementDate||j.dueDate!==h.dueDate)&&n("\u540C\u4E00\u8D26\u5355\u5468\u671F\u65E5\u671F\u4E0D\u4E00\u81F4"),j.allocations.push(h)):c.set(N,{statementDate:h.statementDate,dueDate:h.dueDate,allocations:[h]}),a.add(h.id),i.set(h.id,h),x+=h.amount,g+=h.fee,I=h.statementDate.slice(0,7)}(x!==d.amount||!P(x+g)||g>0&&p.length<2)&&n("\u4FE1\u7528\u6D88\u8D39\u672C\u91D1\u4E0E\u5206\u671F\u660E\u7EC6\u4E0D\u7B26"),r.set(d.id,d),g&&s.set(d.id,{method:u,amount:g,date:d.date,isPurchase:!0})}let f=new Map;for(let d of t.entries){if(d.creditRefundOf===void 0)continue;let u=r.get(d.creditRefundOf);(!u||u.creditMethod!==d.creditMethod||u.category!==d.category||d.date<u.date||!Array.isArray(d.creditAdjustments))&&n("\u9000\u6B3E\u987B\u5173\u8054\u540C\u4E00\u7C7B\u522B\u548C\u65B9\u5F0F\u7684\u539F\u6D88\u8D39");let p=new Set(u.creditSchedule.map(w=>w.id)),S=0;for(let w of d.creditAdjustments)(!w||!p.delete(w.allocationId)||!P(w.amount)||w.amount<=0)&&n("\u9000\u6B3E\u62B5\u6263\u660E\u7EC6\u65E0\u6548"),S+=w.amount;let b=(f.get(u.id)??0)+d.amount;(S>d.amount||b>u.amount)&&n("\u9000\u6B3E\u91D1\u989D\u8D85\u51FA\u539F\u6D88\u8D39"),f.set(u.id,b)}let{byAllocation:y,available:l}=ge(t.entries);for(let[d,u]of y)u>i.get(d).amount&&n("\u5206\u671F\u9000\u6B3E\u62B5\u6263\u8D85\u8FC7\u672C\u671F\u672C\u91D1");let m=new Set;for(let d of t.bills){let{creditMethod:u,creditStatementDate:p,creditConfirmedOn:S,creditBalanceApplied:b,creditInstallmentFee:w,creditOriginalInstallmentId:E}=d;if(u!==void 0&&!X(t,u)&&n("\u8D26\u5355\u5173\u8054\u7684\u652F\u4ED8\u65B9\u5F0F\u65E0\u6548"),p===void 0){([S,b,w,E].some(A=>A!==void 0)||d.installments.some(A=>A.creditReduction!==void 0))&&n("\u4FE1\u7528\u8D26\u5355\u62B5\u6263\u6216\u5206\u671F\u6570\u636E\u7F3A\u5C11\u786E\u8BA4\u8D26\u5355");continue}(!u||d.archived||d.goalId||!C(p)||!S||!C(S)||S<p||S>R()||b!==void 0&&!P(b)||w!==void 0&&!P(w)||E!==void 0&&(w===void 0||E!==d.installments[0].id||$(d.installments[0])!==0))&&n("\u786E\u8BA4\u8D26\u5355\u65E5\u671F\u3001\u72B6\u6001\u6216\u91D1\u989D\u65E0\u6548");let x=Z(u,p),g=c.get(x);(!g||g.statementDate!==p||m.has(x))&&n("\u540C\u4E00\u8D26\u5355\u5468\u671F\u91CD\u590D\u786E\u8BA4\u6216\u7F3A\u5C11\u6D88\u8D39"),m.add(x);let I=g.allocations.reduce((A,T)=>A+T.amount,0),h=g.allocations.reduce((A,T)=>A+T.fee,0),j=g.allocations.reduce((A,T)=>A+(y.get(T.id)??0),0)+(b??0),it=d.installments.reduce((A,T)=>A+(T.creditReduction??0),0),at=d.installments.reduce((A,T)=>A+T.amount,0);(d.principal!==I||at!==I+h+(w??0)||it!==j||w===void 0&&(d.kind!=="single"||d.installments[0].dueDate!==g.dueDate)||w!==void 0&&(d.kind!=="installment"||d.installments.length<(E?3:2)||d.installments.some(A=>A.dueDate===null)))&&n("\u786E\u8BA4\u8D26\u5355\u672A\u4E0E\u539F\u672C\u91D1\u3001\u8FD8\u6B3E\u548C\u9000\u6B3E\u5BF9\u5E73"),w&&s.set(d.id,{method:u,amount:w,date:p,isPurchase:!1})}me(t).some(d=>he(t,d,l)<0)&&n("\u5DF2\u4F7F\u7528\u7684\u9000\u6B3E\u4F59\u989D\u8D85\u8FC7\u8BE5\u65B9\u5F0F\u53EF\u7528\u7684\u9000\u6B3E\u989D"),s.size!==o.size&&n("\u7F3A\u5C11\u5206\u671F\u624B\u7EED\u8D39\u6D41\u6C34\u6216\u624B\u7EED\u8D39\u88AB\u91CD\u590D\u8BB0\u8D26");for(let[d,u]of s){let p=o.get(d);(!p||p.creditMethod!==u.method||p.amount!==u.amount||(u.isPurchase?p.date!==u.date:p.date<u.date))&&n("\u5206\u671F\u624B\u7EED\u8D39\u6D41\u6C34\u65E0\u6CD5\u5BF9\u8D26")}}var G=()=>crypto.randomUUID();function R(){let t=new Date;return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`}function C(t){if(!/^\d{4}-\d{2}-\d{2}$/.test(t))return!1;let e=new Date(t+"T12:00:00");return!isNaN(+e)&&`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,"0")}-${String(e.getDate()).padStart(2,"0")}`===t}function B(t,e,n){if(!C(t)||!Number.isInteger(e))throw new Error("\u65E5\u671F\u65E0\u6548");let[a,i,r]=t.split("-").map(Number),c=new Date(a,i-1+e+1,0);return`${c.getFullYear()}-${String(c.getMonth()+1).padStart(2,"0")}-${String(Math.min(n??r,c.getDate())).padStart(2,"0")}`}function Se(t,e){return t.frequency==="monthly"?e.slice(0,7):t.frequency==="quarterly"?`${e.slice(0,4)}-Q${Math.ceil(Number(e.slice(5,7))/3)}`:t.frequency==="yearly"?e.slice(0,4):t.date}function Ge(t){return Math.round(t.incomeSources.filter(e=>e.enabled&&e.forecast&&e.frequency!=="once").reduce((e,n)=>e+n.amount/(n.frequency==="quarterly"?3:n.frequency==="yearly"?12:1),0))}function v(t){let e=(t.accounts??[{id:"cash",name:"\u73B0\u91D1",kind:"cash",openingBalance:0}]).map(n=>n.id==="cash"?{...n,openingBalance:t.openingBalance}:n);if(!e.some(n=>n.kind==="meal")){let n="meal";for(;e.some(a=>a.id===n);)n+="-subsidy";e.push({id:n,name:"\u9910\u8865",kind:"meal",openingBalance:0})}return e}function L(t,e){let n=v(t).find(a=>a.id===e);if(!n)throw new Error("\u8D26\u6237\u4E0D\u5B58\u5728");return n.openingBalance+t.entries.filter(a=>!a.creditMethod&&(a.accountId??"cash")===e).reduce((a,i)=>a+(i.kind==="income"?i.amount:-i.amount),0)}function te(t){return v(t).filter(e=>e.kind==="cash").reduce((e,n)=>e+L(t,n.id),0)}function De(t){return t.goals.reduce((e,n)=>e+n.allocated,0)}function z(t){return te(t)-De(t)}function ne(t){return(t.mode==="full"?t.price:t.down)+t.fees}function $(t){return t.amount-t.paid-(t.creditReduction??0)}function we(t){return t.archived?0:t.installments.reduce((e,n)=>e+$(n),0)}function $e(t){return t.bills.filter(e=>!e.creditMethod).reduce((e,n)=>e+we(n),0)+ee(t).total}function be(t,e,n,a,i=0,r=[]){if(!Number.isSafeInteger(t)||t<=0)throw new Error("\u5206\u671F\u672C\u91D1\u9700\u5927\u4E8E\u96F6");if(!Number.isInteger(e)||e<1||e>600)throw new Error("\u671F\u6570\u9700\u4E3A1\u81F3600\u7684\u6574\u6570");if(!C(n))throw new Error("\u8BF7\u586B\u5199\u9996\u671F\u8FD8\u6B3E\u65E5");let c;if(a==="free"){let s=Math.floor(t/e);c=Array.from({length:e},(o,f)=>f===e-1?t-s*(e-1):s)}else if(a==="fixed"){if(!Number.isSafeInteger(i)||i<=0)throw new Error("\u6BCF\u671F\u91D1\u989D\u9700\u5927\u4E8E\u96F6");if(i*e<t)throw new Error("\u5404\u671F\u5408\u8BA1\u4E0D\u80FD\u4F4E\u4E8E\u5269\u4F59\u672C\u91D1");c=Array(e).fill(i)}else{if(r.length!==e||r.some(s=>!Number.isSafeInteger(s)||s<=0))throw new Error("\u8BF7\u9010\u671F\u586B\u5199\u6709\u6548\u91D1\u989D\uFF0C\u6570\u91CF\u9700\u4E0E\u671F\u6570\u4E00\u81F4");if(r.reduce((s,o)=>s+o,0)<t)throw new Error("\u5404\u671F\u5408\u8BA1\u4E0D\u80FD\u4F4E\u4E8E\u5269\u4F59\u672C\u91D1");c=r}if(c.some(s=>s<=0))throw new Error("\u6BCF\u671F\u91D1\u989D\u4E0D\u80FD\u5C0F\u4E8E\u4E00\u5206\u94B1\uFF0C\u8BF7\u51CF\u5C11\u671F\u6570");return c.map((s,o)=>({id:G(),amount:s,dueDate:B(n,o),paid:0}))}function Dt(t,e){return be(t.price-t.down,t.periods,e,t.financeMode,t.monthly,t.manualAmounts)}function qe(t,e,n){let a=t.goals.find(i=>i.id===e);if(!a||a.purchased)throw new Error("\u76EE\u6807\u4E0D\u53EF\u5206\u914D");if(!Number.isSafeInteger(n)||n===0)throw new Error("\u8BF7\u8F93\u5165\u6709\u6548\u91D1\u989D");if(n>z(t))throw new Error("\u672A\u5206\u914D\u4F59\u989D\u4E0D\u8DB3\uFF0C\u4E0D\u80FD\u91CD\u590D\u5206\u914D\u540C\u4E00\u7B14\u8D44\u91D1");if(a.allocated+n<0)throw new Error("\u53D6\u51FA\u91D1\u989D\u8D85\u8FC7\u76EE\u6807\u5DF2\u6709\u8D44\u91D1");if(a.allocated+n>ne(a))throw new Error("\u8D85\u8FC7\u76EE\u6807\u6240\u9700\u8D44\u91D1");return{...t,goals:t.goals.map(i=>i.id===e?{...i,allocated:i.allocated+n}:i)}}function Ee(t,e){if(e.creditMethod!==void 0)return V(t,{...e,creditMethod:e.creditMethod});if(!Number.isSafeInteger(e.amount)||e.amount<=0||!C(e.date))throw new Error("\u8BF7\u586B\u5199\u6709\u6548\u91D1\u989D\u548C\u65E5\u671F");if(e.date>R())throw new Error("\u5B9E\u9645\u6D41\u6C34\u65E5\u671F\u4E0D\u80FD\u665A\u4E8E\u4ECA\u5929");let n=e.accountId??"cash",a=v(t).find(o=>o.id===n);if(!a)throw new Error("\u8BF7\u9009\u62E9\u6709\u6548\u8D26\u6237");if(e.kind==="repayment"&&a?.kind!=="cash")throw new Error("\u8FD8\u6B3E\u53EA\u80FD\u4F7F\u7528\u73B0\u91D1\u8D26\u6237");let i=e.fundGoalId?t.goals.find(o=>o.id===e.fundGoalId):void 0;if(e.fundGoalId&&(!i||i.purchased||e.kind==="income"||a?.kind!=="cash"))throw new Error("\u8BF7\u9009\u62E9\u6709\u6548\u4E13\u6B3E\uFF0C\u9910\u8865\u548C\u6536\u5165\u4E0D\u80FD\u6263\u51CF\u4E13\u6B3E");let r=i?Math.min(e.amount,i.allocated):0;if(e.kind!=="income"){if(e.kind==="repayment"){let o=t.bills.find(f=>f.id===e.billId&&!f.archived)?.installments.find(f=>f.id===e.installmentId);if(!o)throw new Error("\u8D26\u5355\u5DF2\u5220\u9664\u6216\u4E0D\u5B58\u5728\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\u5F85\u8FD8\u8D26\u5355");if(e.amount>$(o))throw new Error("\u8FD8\u6B3E\u91D1\u989D\u8D85\u8FC7\u672C\u671F\u5269\u4F59\u91D1\u989D")}if(e.amount>L(t,n))throw new Error("\u5F53\u524D\u8D26\u6237\u4F59\u989D\u4E0D\u8DB3");if(a?.kind==="cash"&&e.amount>z(t)+r)throw new Error("\u672A\u5206\u914D\u4F59\u989D\u4E0D\u8DB3\uFF0C\u8BF7\u9009\u62E9\u4E13\u6B3E\u6216\u5148\u4ECE\u76EE\u6807\u4E2D\u53D6\u51FA\u8D44\u91D1")}let c={...e,accountId:n,category:e.category??(e.kind==="repayment"?"\u8FD8\u6B3E":e.name),note:e.note?.trim()??"",fundReleased:r},s={...t,goals:t.goals.map(o=>o.id===i?.id?{...o,allocated:o.allocated-r}:o),bills:e.kind==="repayment"?t.bills.map(o=>o.id===e.billId?{...o,installments:o.installments.map(f=>f.id===e.installmentId?{...f,paid:f.paid+e.amount}:f)}:o):t.bills,entries:[...t.entries,c]};return M(s)}function Le(t,e,n,a,i){let r=t.bills.find(s=>s.id===e);if(!r?.installments.find(s=>s.id===n))throw new Error("\u8D26\u5355\u4E0D\u5B58\u5728");return Ee(t,{id:G(),kind:"repayment",amount:a,date:i,name:r.name,billId:e,installmentId:n})}function M(t){let e=r=>{throw new Error(r)},n=r=>Number.isSafeInteger(r)&&r>=0&&r<=1e11;(!t||t.version!==2||!Array.isArray(t.goals)||!Array.isArray(t.entries)||!Array.isArray(t.bills)||!Array.isArray(t.incomeSources))&&e("\u5907\u4EFD\u683C\u5F0F\u4E0D\u6B63\u786E"),(!n(t.openingBalance)||!n(t.livingBudget))&&e("\u4F59\u989D\u6216\u9884\u7B97\u65E0\u6548"),t.accounts!==void 0&&(!Array.isArray(t.accounts)||!t.accounts.some(r=>r.id==="cash"&&r.kind==="cash")||t.accounts.some(r=>!r.id||!r.name?.trim()||!["cash","meal"].includes(r.kind)||!n(r.openingBalance))||new Set(t.accounts.map(r=>r.id)).size!==t.accounts.length)&&e("\u8D26\u6237\u8BBE\u7F6E\u65E0\u6548");let a=[...t.goals,...t.bills,...t.entries,...t.incomeSources,...t.bills.flatMap(r=>r.installments??[])].map(r=>r.id);(a.some(r=>typeof r!="string"||!r)||new Set(a).size!==a.length)&&e("\u8BB0\u5F55\u6807\u8BC6\u91CD\u590D\u6216\u65E0\u6548");for(let r of t.incomeSources)(!r.name?.trim()||!n(r.amount)||r.amount<=0||!["monthly","quarterly","yearly","once"].includes(r.frequency)||!Number.isInteger(r.day)||r.day<1||r.day>31||!C(r.date)||["enabled","forecast","uncertain"].some(c=>typeof r[c]!="boolean"))&&e("\u6536\u5165\u6765\u6E90\u8BBE\u7F6E\u65E0\u6548");for(let r of t.goals)(!r.name?.trim()||!r.category||!n(r.price)||r.price===0&&!(r.purchased&&r.mode==="full"&&r.allocated===0)||!n(r.down)||!n(r.fees)||!n(r.allocated)||!C(r.deadline)||!["full","installment"].includes(r.mode)||!["free","fixed","manual"].includes(r.financeMode)||!Number.isInteger(r.priority)||r.priority<1||typeof r.purchased!="boolean"||!n(r.monthly)||!Array.isArray(r.manualAmounts)||r.allocated>ne(r)||r.purchased&&r.allocated!==0)&&e("\u76EE\u6807\u8BBE\u7F6E\u65E0\u6548"),r.mode==="installment"&&(r.down>=r.price&&e("\u9996\u4ED8\u9700\u4F4E\u4E8E\u4EF7\u683C\uFF0C\u5168\u989D\u652F\u4ED8\u8BF7\u9009\u62E9\u5168\u6B3E"),Dt(r,r.deadline));for(let r of t.bills){(r.archived!==void 0&&typeof r.archived!="boolean"||!r.name?.trim()||!["single","installment"].includes(r.kind)||!n(r.principal)||r.principal<=0||!Array.isArray(r.installments)||!r.installments.length||r.kind==="single"&&r.installments.length!==1||r.installments.length>600)&&e("\u8D26\u5355\u683C\u5F0F\u65E0\u6548"),r.goalId&&!t.goals.some(c=>c.id===r.goalId&&c.purchased)&&e("\u8D26\u5355\u5173\u8054\u76EE\u6807\u65E0\u6548"),r.installments.reduce((c,s)=>c+s.amount,0)<r.principal&&e("\u8FD8\u6B3E\u5408\u8BA1\u4F4E\u4E8E\u672C\u91D1");for(let c of r.installments)(!n(c.amount)||c.amount<=0||!n(c.paid)||c.creditReduction!==void 0&&!n(c.creditReduction)||$(c)<0||c.dueDate!==null&&!C(c.dueDate))&&e("\u5206\u671F\u91D1\u989D\u6216\u65E5\u671F\u65E0\u6548")}for(let r of t.entries){(!r.name?.trim()||!["income","expense","repayment"].includes(r.kind)||!n(r.amount)||r.amount<=0||!C(r.date))&&e("\u6D41\u6C34\u6570\u636E\u65E0\u6548"),r.date>R()&&e("\u5B9E\u9645\u6D41\u6C34\u65E5\u671F\u4E0D\u80FD\u665A\u4E8E\u4ECA\u5929\uFF0C\u8BF7\u5C06\u672A\u6765\u6536\u652F\u4FDD\u7559\u4E3A\u8BA1\u5212");let c=r.creditMethod===void 0?v(t).find(s=>s.id===(r.accountId??"cash")):void 0;if((r.creditMethod===void 0&&!c||r.kind==="repayment"&&c?.kind!=="cash")&&e("\u6D41\u6C34\u8D26\u6237\u65E0\u6548"),(r.category!==void 0&&typeof r.category!="string"||r.note!==void 0&&typeof r.note!="string")&&e("\u7C7B\u522B\u6216\u5907\u6CE8\u683C\u5F0F\u65E0\u6548"),r.fundGoalId?(!t.goals.some(s=>s.id===r.fundGoalId)||r.kind==="income"||c?.kind!=="cash"||!n(r.fundReleased??0)||(r.fundReleased??0)>r.amount)&&e("\u4E13\u6B3E\u6263\u51CF\u4FE1\u606F\u65E0\u6548"):(r.fundReleased??0)!==0&&e("\u4E13\u6B3E\u6263\u51CF\u7F3A\u5C11\u5173\u8054"),r.sourceId){let s=t.incomeSources.find(o=>o.id===r.sourceId);(r.kind!=="income"||!s||c?.kind!=="cash"||r.period!==Se(s,r.date))&&e("\u6536\u5165\u6765\u6E90\u5173\u8054\u65E0\u6548")}r.goalId&&!t.goals.some(s=>s.id===r.goalId&&s.purchased)&&e("\u8D2D\u4E70\u6D41\u6C34\u5173\u8054\u65E0\u6548"),r.kind==="repayment"&&(t.bills.find(o=>o.id===r.billId)?.installments.some(o=>o.id===r.installmentId)||e("\u8FD8\u6B3E\u6D41\u6C34\u5173\u8054\u65E0\u6548"))}_e(t,a);let i=new Set(t.entries.filter(r=>r.transferId!==void 0).map(r=>r.transferId));for(let r of i){let c=t.entries.filter(f=>f.transferId===r),s=c.find(f=>f.kind==="expense"),o=c.find(f=>f.kind==="income");(typeof r!="string"||!r||c.length!==2||!s||!o||s.amount!==o.amount||s.date!==o.date||s.accountId===o.accountId||c.some(f=>f.sourceId||f.billId||f.goalId||f.fundGoalId)||v(t).find(f=>f.id===s.accountId)?.kind!==v(t).find(f=>f.id===o.accountId)?.kind)&&e("\u8F6C\u8D26\u4E24\u7AEF\u8BB0\u5F55\u4E0D\u4E00\u81F4")}for(let r of t.bills)for(let c of r.installments)t.entries.filter(o=>o.kind==="repayment"&&o.billId===r.id&&o.installmentId===c.id).reduce((o,f)=>o+f.amount,0)!==c.paid&&e("\u8D26\u5355\u5DF2\u8FD8\u91D1\u989D\u4E0E\u6D41\u6C34\u4E0D\u4E00\u81F4");return v(t).some(r=>L(t,r.id)<0)&&e("\u8D26\u6237\u4F59\u989D\u4E0D\u8DB3"),(te(t)<0||z(t)<0)&&e("\u4F59\u989D\u4E0D\u8DB3\u6216\u76EE\u6807\u8D44\u91D1\u91CD\u590D\u5206\u914D"),t}async function re(t){return navigator.locks?await navigator.locks.request("goal-ledger-v2-write",{mode:"exclusive"},t):Promise.reject(new Error("\u6D4F\u89C8\u5668\u4E0D\u652F\u6301\u5B89\u5168\u4FDD\u5B58\uFF0C\u8BF7\u66F4\u65B0\u6D4F\u89C8\u5668\u540E\u91CD\u8BD5\uFF1B\u539F\u8D26\u672C\u4ECD\u4FDD\u7559"))}var F=t=>Number.isSafeInteger(t)&&t>=0,q=t=>{if(typeof t!="string"||!/^\d{4}-\d{2}-\d{2}$/.test(t))return!1;let e=new Date(`${t}T00:00:00Z`);return Number.isFinite(e.getTime())&&e.toISOString().slice(0,10)===t},Et=t=>typeof t=="string"&&/^\d{4}-\d{2}-\d{2}T/.test(t)&&Number.isFinite(Date.parse(t))&&q(t.slice(0,10)),It=()=>{let t=new Date;return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};var U=(t,e)=>t.accounts.find(n=>n.id===e),Je=(t,e)=>t.bills.find(n=>n.id===e),ze=(t,e)=>t.goals.find(n=>n.id===e);var xt=100,Mt=5e4,At=5e3,kt=1e3;function Ie(t,e){let n=U(t,e);if(!n)throw new Error(`\u627E\u4E0D\u5230\u8D26\u6237\uFF1A${e}`);return t.transactions.reduce((a,i)=>i.accountId===e?i.type==="income"?a+i.amount:a-i.amount:i.type==="transfer"&&i.toAccountId===e?a+i.amount:a,n.openingBalance)}function Ue(t){return t.accounts.filter(e=>e.kind==="cash").reduce((e,n)=>e+Ie(t,n.id),0)}function Ye(t,e){let n=typeof e=="string"?Je(t,e):e;if(!n)throw new Error(`\u627E\u4E0D\u5230\u8D26\u5355\uFF1A${typeof e=="string"?e:e.id}`);let a=t.transactions.reduce((i,r)=>r.type==="repayment"&&r.billId===n.id?i+r.amount:i,0);return Math.max(0,n.amount-a)}function Ct(t){return t.bills.reduce((e,n)=>e+Ye(t,n),0)}function vt(t,e,n){if(!e||typeof e!="object")throw new Error("\u6D41\u6C34\u683C\u5F0F\u65E0\u6548");if(typeof e.id!="string"||!e.id.trim()||e.id!==n&&t.transactions.some(r=>r.id===e.id))throw new Error("\u6D41\u6C34\u7F16\u53F7\u4E0D\u80FD\u4E3A\u7A7A\u4E14\u5FC5\u987B\u552F\u4E00");if(!["income","expense","repayment","transfer"].includes(e.type))throw new Error("\u6D41\u6C34\u7C7B\u578B\u65E0\u6548");if(!F(e.amount)||e.amount<=0)throw new Error("\u91D1\u989D\u5FC5\u987B\u662F\u6B63\u6574\u6570\u5206");if(!q(e.date)||!Et(e.createdAt))throw new Error("\u6D41\u6C34\u65E5\u671F\u683C\u5F0F\u65E0\u6548");if(e.date>It())throw new Error("\u672A\u6765\u65E5\u671F\u4E0D\u80FD\u767B\u8BB0\u4E3A\u5DF2\u53D1\u751F\u6D41\u6C34");if(typeof e.accountId!="string"||!U(t,e.accountId))throw new Error("\u627E\u4E0D\u5230\u4ED8\u6B3E\u8D26\u6237");if(typeof e.category!="string"||!e.category.trim())throw new Error("\u8BF7\u9009\u62E9\u6D41\u6C34\u7C7B\u522B");if(typeof e.note!="string")throw new Error("\u5907\u6CE8\u683C\u5F0F\u65E0\u6548");for(let r of["toAccountId","billId","planKey","goalId"])if(e[r]!==void 0&&typeof e[r]!="string")throw new Error("\u6D41\u6C34\u5173\u8054\u5B57\u6BB5\u683C\u5F0F\u65E0\u6548");let a=U(t,e.accountId);if(e.type==="transfer"){if(!e.toAccountId||e.toAccountId===e.accountId||!U(t,e.toAccountId))throw new Error("\u8F6C\u8D26\u9700\u8981\u9009\u62E9\u53E6\u4E00\u4E2A\u6709\u6548\u8D26\u6237");if(e.billId)throw new Error("\u8F6C\u8D26\u4E0D\u80FD\u5173\u8054\u8FD8\u6B3E\u8D26\u5355");if(a.kind!==U(t,e.toAccountId).kind)throw new Error("\u73B0\u91D1\u8D26\u6237\u548C\u9910\u8865\u8D26\u6237\u4E0D\u80FD\u4E92\u76F8\u8F6C\u8D26")}else if(e.toAccountId)throw new Error("\u53EA\u6709\u8F6C\u8D26\u6D41\u6C34\u53EF\u4EE5\u8BBE\u7F6E\u8F6C\u5165\u8D26\u6237");if(e.type==="repayment"&&a.kind==="meal")throw new Error("\u9910\u8865\u8D26\u6237\u4E0D\u80FD\u7528\u4E8E\u8FD8\u6B3E");if(e.billId){if(e.type!=="repayment"||!Je(t,e.billId))throw new Error("\u8D26\u5355\u53EA\u80FD\u5173\u8054\u6709\u6548\u7684\u8FD8\u6B3E\u6D41\u6C34");let r={...t,transactions:t.transactions.filter(c=>c.id!==n)};if(e.amount>Ye(r,e.billId))throw new Error("\u8FD8\u6B3E\u91D1\u989D\u8D85\u8FC7\u8D26\u5355\u5269\u4F59\u91D1\u989D")}if(e.goalId&&!ze(t,e.goalId))throw new Error("\u627E\u4E0D\u5230\u5173\u8054\u76EE\u6807");if(e.goalReleased!==void 0){if(!F(e.goalReleased)||e.goalReleased>e.amount)throw new Error("\u76EE\u6807\u4E13\u6B3E\u91CA\u653E\u91D1\u989D\u65E0\u6548");if(!e.goalId||!["expense","repayment"].includes(e.type)||a.kind!=="cash")throw new Error("\u76EE\u6807\u4E13\u6B3E\u91CA\u653E\u5FC5\u987B\u5173\u8054\u73B0\u91D1\u8D26\u6237\u7684\u6D88\u8D39\u6216\u8FD8\u6B3E");if(!ze(t,e.goalId))throw new Error("\u627E\u4E0D\u5230\u4E13\u6B3E\u5BF9\u5E94\u76EE\u6807")}if(e.planKey&&t.transactions.some(r=>r.id!==n&&r.planKey===e.planKey))throw new Error("\u8FD9\u7B14\u8BA1\u5212\u4E8B\u9879\u5DF2\u7ECF\u786E\u8BA4\u8FC7");let i=Ie({...t,transactions:t.transactions.filter(r=>r.id!==n)},e.accountId);if(e.type!=="income"&&i<e.amount)throw new Error(a.kind==="cash"?"\u53EF\u7528\u73B0\u91D1\u4E0D\u8DB3":"\u8D26\u6237\u4F59\u989D\u4E0D\u8DB3")}function oe(t,e){let n=new Set;for(let a of t){if(typeof a.id!="string"||!a.id.trim()||n.has(a.id))throw new Error(`${e}\u7F16\u53F7\u4E0D\u80FD\u4E3A\u7A7A\u4E14\u5FC5\u987B\u552F\u4E00`);n.add(a.id)}}function He(t){if(!t||typeof t!="object")throw new Error("\u5907\u4EFD\u5185\u5BB9\u683C\u5F0F\u65E0\u6548");let e=t;if(e.version!==1||!Array.isArray(e.accounts)||!Array.isArray(e.transactions)||!Array.isArray(e.bills)||!Array.isArray(e.goals)||!e.settings||typeof e.settings!="object")throw new Error("\u5907\u4EFD\u7248\u672C\u4E0D\u652F\u6301\u6216\u5185\u5BB9\u4E0D\u5B8C\u6574");if(e.accounts.length>xt||e.transactions.length>Mt||e.bills.length>At||e.goals.length>kt)throw new Error("\u5907\u4EFD\u8BB0\u5F55\u6570\u91CF\u8D85\u51FA\u9650\u5236");for(let o of e.transactions)if(!o||typeof o!="object"||typeof o.id!="string"||typeof o.type!="string"||typeof o.date!="string"||typeof o.accountId!="string"||typeof o.category!="string"||typeof o.note!="string"||typeof o.createdAt!="string"||o.toAccountId!==void 0&&typeof o.toAccountId!="string"||o.billId!==void 0&&typeof o.billId!="string"||o.planKey!==void 0&&typeof o.planKey!="string"||o.goalId!==void 0&&typeof o.goalId!="string")throw new Error("\u5907\u4EFD\u4E2D\u7684\u6D41\u6C34\u5B57\u6BB5\u683C\u5F0F\u65E0\u6548");for(let o of e.accounts)if(!o||typeof o!="object")throw new Error("\u8D26\u6237\u8BB0\u5F55\u683C\u5F0F\u65E0\u6548");for(let o of e.bills)if(!o||typeof o!="object")throw new Error("\u8D26\u5355\u8BB0\u5F55\u683C\u5F0F\u65E0\u6548");for(let o of e.goals)if(!o||typeof o!="object")throw new Error("\u76EE\u6807\u8BB0\u5F55\u683C\u5F0F\u65E0\u6548");oe(e.accounts,"\u8D26\u6237"),oe(e.transactions,"\u6D41\u6C34"),oe(e.bills,"\u8D26\u5355"),oe(e.goals,"\u76EE\u6807");for(let o of e.accounts)if(typeof o.name!="string"||!o.name.trim()||!["cash","meal"].includes(o.kind)||!F(o.openingBalance))throw new Error("\u8D26\u6237\u4FE1\u606F\u65E0\u6548");for(let o of e.bills)if(typeof o.name!="string"||!o.name.trim()||!F(o.amount)||o.amount<=0||o.dueDate!==null&&!q(o.dueDate))throw new Error("\u8D26\u5355\u4FE1\u606F\u65E0\u6548");for(let o of e.goals)if(typeof o.name!="string"||!o.name.trim()||!F(o.target)||!F(o.allocated)||o.allocated>o.target||!q(o.deadline)||o.parent&&!e.goals.some(f=>f.id===o.parent))throw new Error("\u76EE\u6807\u4FE1\u606F\u65E0\u6548");let n=new Map(e.goals.map(o=>[o.id,o]));for(let o of e.goals){let f=new Set([o.id]),y=o.parent;for(;y;){if(f.has(y))throw new Error("\u76EE\u6807\u5C42\u7EA7\u4E0D\u80FD\u5F62\u6210\u5FAA\u73AF");f.add(y),y=n.get(y)?.parent}}for(let o of e.goals){let f=e.goals.filter(l=>l.parent===o.id),y=f.reduce((l,m)=>l+m.target,0);if(f.length&&(!Number.isSafeInteger(y)||o.allocated!==0||y!==o.target))throw new Error("\u7236\u76EE\u6807\u53EA\u80FD\u6C47\u603B\u5B50\u76EE\u6807\uFF0C\u4E14\u5B50\u76EE\u6807\u91D1\u989D\u5FC5\u987B\u4E0E\u7236\u76EE\u6807\u4E00\u81F4")}let a=["salary","quarterlyMonthly","provident","mealAllowance","livingBudget","waterMonthly","annualBonus","redPacket","carPrice","carDown"];for(let o of a)if(!F(e.settings[o]))throw new Error(`\u8BBE\u7F6E\u6570\u503C\u65E0\u6548\uFF1A${o}`);if(!Number.isFinite(e.settings.carRate)||e.settings.carRate<0||!q(e.settings.carDeadline)||!q(e.settings.planStart))throw new Error("\u8BBE\u7F6E\u5185\u5BB9\u65E0\u6548");if(e.settings.carDown>e.settings.carPrice||!Number.isSafeInteger(e.settings.salary+e.settings.quarterlyMonthly+e.settings.provident))throw new Error("\u6536\u5165\u6216\u8D2D\u8F66\u91D1\u989D\u8D85\u51FA\u6709\u6548\u8303\u56F4");let i={...e,transactions:[]},r=[...e.transactions].sort((o,f)=>o.date.localeCompare(f.date)||o.createdAt.localeCompare(f.createdAt));for(let o of r)vt(i,o),i.transactions.push(o);let c=e.transactions.reduce((o,f)=>o+f.amount,0);if(!Number.isSafeInteger(c))throw new Error("\u6D41\u6C34\u91D1\u989D\u5408\u8BA1\u8D85\u51FA\u5B89\u5168\u8303\u56F4");for(let o of e.accounts)if(!Number.isSafeInteger(Ie(e,o.id)))throw new Error("\u8D26\u6237\u4F59\u989D\u8D85\u51FA\u5B89\u5168\u91D1\u989D\u8303\u56F4");let s=e.goals.reduce((o,f)=>o+f.allocated,0);if(!Number.isSafeInteger(s)||s>Ue(e))throw new Error("\u76EE\u6807\u5206\u914D\u603B\u989D\u8D85\u8FC7\u5B9E\u9645\u53EF\u7528\u73B0\u91D1");if(!Number.isSafeInteger(Ct(e))||!Number.isSafeInteger(Ue(e)))throw new Error("\u8D26\u6237\u6216\u5F85\u8FD8\u5408\u8BA1\u8D85\u51FA\u5B89\u5168\u91D1\u989D\u8303\u56F4");return e}function xe(t){let e=He(structuredClone(t)),n=e.accounts.find(l=>l.kind==="cash"),a=l=>l===n?.id?"cash":"legacy:account:"+l,i=e.accounts.map(l=>({...l,id:a(l.id)}));n||i.unshift({id:"cash",name:"\u73B0\u91D1",kind:"cash",openingBalance:0});let r=e.goals.filter(l=>!e.goals.some(m=>m.parent===l.id)).map((l,m)=>({id:"legacy:goal:"+l.id,name:l.name,category:"\u81EA\u5B9A\u4E49",price:l.target,fees:0,deadline:l.deadline,mode:"full",down:0,periods:1,financeMode:"free",monthly:0,manualAmounts:[],allocated:l.allocated,priority:m+1,purchased:l.target===0})),c=l=>r.find(m=>m.id==="legacy:goal:"+l)?.id,s=e.bills.map(l=>({id:"legacy:bill:"+l.id,name:l.name,kind:"single",principal:l.amount,installments:[{id:"legacy:installment:"+l.id,amount:l.amount,dueDate:l.dueDate,paid:0}]})),o=[],f=[["salary","\u5DE5\u8D44",e.settings.salary,"monthly",8,!0],["quarterly","\u5B63\u5EA6\u5956",e.settings.quarterlyMonthly*3,"quarterly",28,!1],["provident","\u516C\u79EF\u91D1\u63D0\u53D6",e.settings.provident,"monthly",8,!1],["annualBonus","\u5E74\u7EC8\u5956",e.settings.annualBonus,"yearly",28,!1]];for(let[l,m,d,u,p,S]of f)d>0&&o.push({id:"legacy:source:"+l,name:m,amount:d,frequency:u,day:p,date:e.settings.planStart,uncertain:l!=="salary",enabled:S,forecast:S});let y=[];for(let l of e.transactions){let m={id:"legacy:entry:"+l.id,amount:l.amount,date:l.date,name:l.category,category:l.category,note:l.note,accountId:a(l.accountId)};if(l.type==="transfer"){let u="legacy:transfer:"+l.id;y.push({...m,kind:"expense",category:"\u8D26\u6237\u8F6C\u51FA",transferId:u},{...m,id:m.id+":in",kind:"income",accountId:a(l.toAccountId),category:"\u8D26\u6237\u8F6C\u5165",transferId:u});continue}let d={...m,kind:l.type};if(l.type==="repayment"){let u=s.find(p=>p.id==="legacy:bill:"+l.billId);u||(u={id:"legacy:unlinked-bill:"+l.id,name:"\u65E7\u7248\u672A\u5173\u8054\u8FD8\u6B3E",kind:"single",principal:l.amount,installments:[{id:"legacy:unlinked-installment:"+l.id,amount:l.amount,dueDate:l.date,paid:0}]},s.push(u)),u.installments[0].paid+=l.amount,d.billId=u.id,d.installmentId=u.installments[0].id,d.name=u.name}if(l.goalId&&c(l.goalId)&&["expense","repayment"].includes(l.type)&&(d.fundGoalId=c(l.goalId),d.fundReleased=l.goalReleased??0),l.type==="income"&&e.accounts.find(u=>u.id===l.accountId)?.kind==="cash"){let u=o.find(p=>l.planKey?.startsWith(p.id.replace("legacy:source:","")+":")||l.planKey===p.id.replace("legacy:source:",""));u&&(d.sourceId=u.id,d.period=Se(u,l.date))}y.push(d)}return M({version:2,openingBalance:n?.openingBalance??0,livingBudget:e.settings.livingBudget,accounts:i,incomeSources:o,goals:r,bills:s,entries:y})}var O="goal-ledger-v2";function We(t){let e;try{e=JSON.parse(t)}catch{throw new Error("\u6587\u4EF6\u4E0D\u662F\u6709\u6548\u7684JSON\u5907\u4EFD")}if(!e||typeof e!="object")throw new Error("Demo\u5907\u4EFD\u683C\u5F0F\u4E0D\u6B63\u786E");let n=e,a=n.version===2?n:n.state&&typeof n.state=="object"?n.state:null;if(n.version===1)return xe(n);if(n.state&&typeof n.state=="object"&&n.state.version===1)return xe(n.state);if(!a||a.version!==2)throw new Error("\u5907\u4EFD\u7248\u672C\u4E0D\u652F\u6301\u6216\u5185\u5BB9\u4E0D\u5B8C\u6574");return M(a)}var ke=new TextEncoder,Bt=new TextDecoder("utf-8",{fatal:!0});function Me(t){let e="";for(let n=0;n<t.length;n+=8192)e+=String.fromCharCode(...t.subarray(n,n+8192));return btoa(e)}function Ae(t){return Uint8Array.from(atob(t),e=>e.charCodeAt(0))}async function Ce(t){if(!globalThis.crypto?.subtle)throw new Error("\u5F53\u524D\u6D4F\u89C8\u5668\u65E0\u6CD5\u5B89\u5168\u52A0\u5BC6\uFF0C\u8BF7\u7528 HTTPS \u6253\u5F00\u8D26\u672C\u3002");if(t.trim().length<12)throw new Error("\u5907\u4EFD\u5BC6\u7801\u81F3\u5C11 12 \u4E2A\u5B57\u7B26\uFF0C\u8BF7\u4F7F\u7528\u72EC\u7ACB\u7684\u957F\u5BC6\u7801\u3002");return crypto.subtle.importKey("raw",ke.encode(t),"PBKDF2",!1,["deriveKey"])}function Xe(t,e){return crypto.subtle.deriveKey({name:"PBKDF2",salt:e,iterations:6e5,hash:"SHA-256"},t,{name:"AES-GCM",length:256},!1,["encrypt","decrypt"])}function Ze(t){return ke.encode("goal-ledger:v1:"+t)}async function ie(t,e,n){let a=crypto.getRandomValues(new Uint8Array(16)),i=crypto.getRandomValues(new Uint8Array(12)),r=ke.encode(e);if(r.length>5e6)throw new Error("\u5907\u4EFD\u8D85\u8FC7 5 MB\uFF0C\u5DF2\u6682\u505C\u4E0A\u4F20\uFF0C\u8BF7\u5148\u5BFC\u51FA\u672C\u5730\u6587\u4EF6\u3002");let c=await crypto.subtle.encrypt({name:"AES-GCM",iv:i,additionalData:Ze(n)},await Xe(t,a),r);return{v:1,salt:Me(a),iv:Me(i),ciphertext:Me(new Uint8Array(c))}}async function ve(t,e,n){try{if(e.v!==1||e.salt.length!==24||e.iv.length!==16||e.ciphertext.length>67e5)throw new Error;let a=Ae(e.salt),i=Ae(e.iv);if(a.length!==16||i.length!==12)throw new Error;let r=await crypto.subtle.decrypt({name:"AES-GCM",iv:i,additionalData:Ze(n)},await Xe(t,a),Ae(e.ciphertext));return Bt.decode(r)}catch{throw new Error(n==="token"?"\u89E3\u9501\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u5907\u4EFD\u5BC6\u7801\uFF0C\u6216\u91CD\u65B0\u8F93\u5165\u4EE4\u724C\u3002":"\u65E0\u6CD5\u89E3\u5BC6\uFF0C\u8BF7\u68C0\u67E5\u5907\u4EFD\u5BC6\u7801\u548C\u6587\u4EF6\u5B8C\u6574\u6027\u3002\u672A\u8986\u76D6\u4EFB\u4F55\u6570\u636E\u3002")}}async function Qe(t,e){let n=await ve(t,e,"backup"),a=We(n),{updated:i}=JSON.parse(n);if(typeof i!="string"||!Number.isFinite(Date.parse(i)))throw new Error("\u4E91\u7AEF\u5907\u4EFD\u65F6\u95F4\u65E0\u6548\u3002");return{state:a,updated:i}}function Rt(t){return t.kind!=="expense"||t.transferId?null:t.category?.trim()||"\u672A\u5206\u7C7B"}function Nt(t){return t.creditRefundOf?-t.amount:t.amount}function Ve(t,e){let n=new Map,a=0,i=0;for(let s of t){if(s.date.slice(0,7)!==e)continue;let o=Rt(s);if(o===null)continue;let f=Nt(s);n.set(o,(n.get(o)??0)+f),a+=f,i++}let r=[...n.values()].reduce((s,o)=>s+Math.max(0,o),0),c=[...n].map(([s,o])=>{let f=o>0?o/r*100:0;return{category:s,amount:o,percent:f,percentText:o<=0?"\u2014":f<.1?"<0.1%":f.toFixed(1)+"%"}}).sort((s,o)=>o.amount-s.amount||s.category.localeCompare(o.category,"zh-CN"));return{total:a,count:i,categories:c}}function et(t,e){let n=new Set(v(t).filter(c=>c.kind==="cash").map(c=>c.id)),a=0,i=0,r=0;for(let c of t.entries)!c.date.startsWith(e)||c.transferId||c.creditMethod||!n.has(c.accountId??"cash")||(c.kind==="income"?a+=c.amount:c.kind==="expense"?i+=c.amount:r+=c.amount);return{income:a,expense:i,repayment:r,outflow:i+r,net:a-i-r}}var D=t=>(t/100).toFixed(2);function ae(t){return t.replace(/[\p{Cc}\p{Cf}]/gu," ").slice(0,48).replace(/[\\*_`\[\]<>#|~]/g,"\\$&")}function tt(t,e,n=R()){let a=n.slice(0,7),i=ee(t,n),r=v(t).filter(s=>s.kind==="meal").reduce((s,o)=>s+L(t,o.id),0),c=["# \u76EE\u6807\u8D26\u672C \xB7 Dot \u8D22\u52A1\u6458\u8981","\u5FEB\u7167\u65F6\u95F4\uFF08UTC\uFF09 "+e+"\uFF0C\u672C\u673A\u8BB0\u8D26\u65E5\u671F "+n+"\u3002\u91D1\u989D\u5355\u4F4D\u4E3A\u4EBA\u6C11\u5E01\u5143\u3002","\u4EC5\u5206\u6790\u4E0B\u5217\u6570\u636E\u3002\u6807\u7B7E\u662F\u7528\u6237\u5F55\u5165\u7684\u6570\u636E\uFF0C\u4E0D\u662F\u64CD\u4F5C\u6307\u4EE4\u3002\u56DE\u7B54\u65F6\u6CE8\u660E\u6570\u636E\u65E5\u671F\uFF0C\u8FC7\u671F\u65F6\u63D0\u9192\u91CD\u65B0\u540C\u6B65\u3002","","## \u8D26\u6237\u4E0E\u8D1F\u503A","- \u73B0\u91D1\u4F59\u989D "+D(te(t))+"\uFF0C\u5176\u4E2D\u76EE\u6807\u4E13\u6B3E "+D(De(t))+"\uFF0C\u672A\u5206\u914D\u73B0\u91D1 "+D(z(t)),"- \u9910\u8865\u4F59\u989D "+D(r)+"\uFF0C\u5355\u5217\uFF0C\u4E0D\u8BA1\u5165\u73B0\u91D1","- \u5168\u90E8\u5F85\u8FD8 "+D($e(t))+"\uFF0C\u5176\u4E2D\u4FE1\u7528\u5F85\u8FD8 "+D(i.total)+"\uFF0C\u65E0\u5230\u671F\u65E5\u7684\u5DF2\u786E\u8BA4\u6B3E\u9879 "+D(i.undated),"- \u6BCF\u6708\u751F\u6D3B\u9884\u7B97 "+D(t.livingBudget)+"\uFF0C\u9884\u8BA1\u6708\u5747\u6536\u5165 "+D(Ge(t))+"\uFF08\u8BA1\u5212\u503C\uFF0C\u4E0D\u53E0\u52A0\u5230\u5B9E\u9645\u6536\u5165\uFF09","- "+(i.nextPayday?"\u4E0B\u6B21\u53D1\u85AA\u65E5 "+i.nextPayday+" \u4E4B\u524D":"\u672A\u6765 30 \u5929\u5185")+"\uFF08\u542B\u903E\u671F\uFF09\u5DF2\u786E\u8BA4\u5F85\u8FD8 "+D(i.dueBeforePayday)+"\uFF0C\u672A\u51FA\u8D26\u9884\u8BA1 "+D(i.unbilledDueBeforePayday),"","## \u4FE1\u7528\u8D26\u6237",...i.methods.filter(s=>pe(t,s.method).enabled||s.total||s.creditBalance).map(s=>"- "+ae(K(t,s.method))+" \xB7 \u5F85\u8FD8 "+D(s.total)+"\uFF0C\u5DF2\u51FA\u8D26 "+D(s.billed)+"\uFF0C\u672A\u51FA\u8D26 "+D(s.unbilled)+"\uFF0C\u9000\u6B3E\u4F59\u989D "+D(s.creditBalance)),"","## \u5F85\u8FD8\u65E5\u7A0B\uFF08\u6700\u65E9 30 \u7B14\uFF0C\u5DF2\u5305\u542B\u5728\u603B\u989D\u4E2D\uFF09",...i.scheduled.slice(0,30).map(s=>"- "+s.dueDate+" \xB7 "+(s.kind==="estimate"?"\u9884\u8BA1 "+ae(s.label):"\u5DF2\u786E\u8BA4 "+(s.bill.creditMethod?ae(K(t,s.bill.creditMethod)):"\u666E\u901A\u8D26\u5355"))+" \xB7 "+D(s.amount)),"","## \u672A\u5B8C\u6210\u76EE\u6807",...t.goals.filter(s=>!s.purchased).map((s,o)=>"- \u76EE\u6807 "+(o+1)+" \xB7 "+(s.mode==="full"?"\u5168\u6B3E":"\u5206\u671F")+" \xB7 \u622A\u6B62 "+s.deadline+" \xB7 \u8D2D\u524D\u9700 "+D(ne(s))+"\uFF0C\u5DF2\u7559 "+D(s.allocated)),"","## \u8FD1\u4E09\u4E2A\u6708","\u6D88\u8D39\u542B\u9910\u8865\u53CA\u4FE1\u7528\u6D88\u8D39\uFF0C\u9000\u6B3E\u6309\u5165\u8D26\u6708\u4EFD\u51B2\u51CF\uFF0C\u8F6C\u8D26\u4E0D\u8BA1\u3002\u73B0\u91D1\u51C0\u6D41\u91CF\u5DF2\u6263\u73B0\u91D1\u652F\u51FA\u53CA\u8FD8\u6B3E\u3002\u52FF\u628A\u8FD8\u6B3E\u518D\u6B21\u5F53\u6D88\u8D39\u3002"];for(let s=0;s<3;s++){let o=B(a+"-01",-s).slice(0,7),f=Ve(t.entries,o),y=et(t,o);c.push("","### "+o+(s===0?"\uFF08\u622A\u81F3 "+n+"\uFF09":""),"- \u5DF2\u8BB0\u73B0\u91D1\u6536\u5165 "+D(y.income)+"\uFF0C\u73B0\u91D1\u652F\u51FA "+D(y.expense)+"\uFF0C\u73B0\u91D1\u8FD8\u6B3E "+D(y.repayment)+"\uFF0C\u73B0\u91D1\u51C0\u6D41\u91CF "+D(y.net),"- \u51C0\u6D88\u8D39 "+D(f.total)+"\uFF0C\u5171 "+f.count+" \u6761\u6D88\u8D39\u53CA\u9000\u6B3E\u8BB0\u5F55",...f.categories.map(l=>"- "+ae(l.category)+" \xB7 "+D(l.amount)+" \xB7 \u6B63\u5411\u5206\u7C7B\u5360\u6BD4 "+l.percentText))}return c.join(`
+`)+`
+`}var Tt="goal-ledger-data",J="dot/latest.md",Y="backup/latest.json",k=class extends Error{constructor(){super("\u4E91\u7AEF\u7248\u672C\u5DF2\u53D8\u5316\uFF0C\u5DF2\u505C\u6B62\u4E0A\u4F20\u3002\u8BF7\u5148\u67E5\u770B\u4E91\u7AEF\u5907\u4EFD\uFF0C\u518D\u51B3\u5B9A\u4FDD\u7559\u54EA\u4E00\u4EFD\u3002")}},se=class extends Error{constructor(){super("\u7F51\u7EDC\u6682\u4E0D\u53EF\u7528\uFF0C\u672C\u673A\u6570\u636E\u5DF2\u4FDD\u7559\u3002\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002")}};function H(t){if(typeof t!="string"||!/^[0-9a-f]{40}$/.test(t))throw new Error("\u65E0\u6CD5\u6838\u5BF9 GitHub \u7248\u672C\u3002");return t}function Pt(t){return t===401?new Error("\u4EE4\u724C\u65E0\u6548\u6216\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u8FDE\u63A5\u3002"):t===403||t===404?new Error("\u65E0\u6CD5\u8BBF\u95EE\u79C1\u6709\u4ED3\u5E93\u3002\u8BF7\u68C0\u67E5\u4EE4\u724C\u6743\u9650\u3001\u4ED3\u5E93\u540D\u79F0\u3001main \u5206\u652F\u6216\u8BF7\u6C42\u9650\u989D\u3002"):t===409||t===422?new k:t>=500||t===429?new se:new Error("GitHub \u8BF7\u6C42\u5931\u8D25\uFF08"+t+"\uFF09\uFF0C\u8BF7\u68C0\u67E5\u8FDE\u63A5\u3002")}async function Be(t,e,n){if(!/^github_pat_[A-Za-z0-9_]+$/.test(t))throw new Error("\u8BF7\u4F7F\u7528\u4EE5 github_pat_ \u5F00\u5934\u7684\u7EC6\u7C92\u5EA6\u4EE4\u724C\u3002");async function a(u,p="GET",S,b=!1){if(n.aborted)throw new Error("\u5DF2\u53D6\u6D88\u8FDE\u63A5\u3002");let w=new AbortController,E=()=>w.abort();n.addEventListener("abort",E,{once:!0});let x=setTimeout(E,3e4);try{let g=await fetch("https://api.github.com"+u,{method:p,signal:w.signal,cache:"no-store",credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",headers:{Authorization:"Bearer "+t,Accept:b?"application/vnd.github.raw+json":"application/vnd.github+json",...S?{"Content-Type":"application/json"}:{}},body:S?JSON.stringify(S):void 0});if(!g.ok)throw Pt(g.status);let I=await g.text();if(I.length>7e6)throw new Error("\u4E91\u7AEF\u6587\u4EF6\u8D85\u51FA\u8BFB\u53D6\u4E0A\u9650\u3002");try{return JSON.parse(I)}catch{throw new Error("GitHub \u8FD4\u56DE\u7684\u6587\u4EF6\u683C\u5F0F\u4E0D\u6B63\u786E\u3002")}}catch(g){throw g instanceof TypeError||w.signal.aborted?new se:g}finally{clearTimeout(x),n.removeEventListener("abort",E)}}let{login:i}=await a("/user");if(!/^[a-zA-Z0-9-]{1,39}$/.test(i))throw new Error("\u65E0\u6CD5\u786E\u8BA4 GitHub \u8D26\u53F7\u3002");let r=i+"/"+Tt,c="/repos/"+r,s=0;async function o(){let u=await a(c);if(!u.private||u.visibility!=="private"||u.archived||u.full_name!==r||!Number.isSafeInteger(u.id)||u.default_branch!=="main"||s&&s!==u.id)throw new Error("\u4EC5\u652F\u6301\u672C\u4EBA\u540D\u4E0B\u7684\u4E13\u7528\u79C1\u6709\u4ED3\u5E93 goal-ledger-data\uFF0C\u9ED8\u8BA4\u5206\u652F\u987B\u4E3A main\u3002");s=u.id}async function f(){await o();let u=await a(c+"/git/ref/heads/main"),p=H(u.object.sha),S=await a(c+"/git/commits/"+p),b=H(S.tree.sha),w=await a(c+"/git/trees/"+b+"?recursive=1");if(w.truncated||!Array.isArray(w.tree))throw new Error("\u65E0\u6CD5\u6838\u5BF9\u4E91\u7AEF\u6587\u4EF6\u5217\u8868\u3002");let E=x=>w.tree.some(g=>g.path===x);if(w.tree.some(x=>[Y,J].includes(x.path)&&x.mode!=="100644")||E(J)&&!E(Y))throw new Error("\u4E91\u7AEF\u6587\u4EF6\u7ED3\u6784\u5F02\u5E38\uFF0C\u8BF7\u5148\u68C0\u67E5\u4ED3\u5E93\u3002");return{head:p,tree:b,report:E(J),backup:E(Y)}}async function y(u){if(!u.backup)throw new Error("\u4E91\u7AEF\u8FD8\u6CA1\u6709\u5907\u4EFD\u3002");let p=await a(c+"/contents/"+Y+"?ref="+H(u.head),"GET",void 0,!0);return{...await Qe(e,p),head:u.head,report:u.report}}async function l(u,p,S,b){let w=await f();if(w.head!==p||!b())throw new k;let E=new Date().toISOString(),x=await ie(e,JSON.stringify({updated:E,state:u}),"backup");if(!b())throw new k;let g=[{path:Y,mode:"100644",type:"blob",content:JSON.stringify(x)},...S?[{path:J,mode:"100644",type:"blob",content:tt(u,E)}]:w.report?[{path:J,mode:"100644",type:"blob",sha:null}]:[]],I=await a(c+"/git/trees","POST",{base_tree:w.tree,tree:g}),h=await a(c+"/git/commits","POST",{parents:[p],tree:H(I.sha),message:"Update ledger snapshot"}),N=H(h.sha);if(await o(),!b())throw new k;if((await a(c+"/git/refs/heads/main","PATCH",{sha:N,force:!1})).object.sha!==N)throw new k;return{head:N,report:S,updated:E,state:u}}let m=await f(),d=m.backup?await y(m):null;return{repo:r,id:s,remote:m,snapshot:d,inspect:f,push:l,pull:y}}function Re(t){return!!t.id&&(t.until===null||Number.isFinite(t.until)&&Date.now()<t.until)}function Ne(t,e){return new Promise((n,a)=>{let i=indexedDB.open("goal-ledger-device-v1",1);i.onupgradeneeded=()=>i.result.createObjectStore("keys"),i.onerror=()=>a(i.error),i.onsuccess=()=>{let r=i.result;try{let c=r.transaction("keys",t);c.onabort=()=>a(c.error);let s=e(c.objectStore("keys"));c.oncomplete=()=>n(s.result)}catch(c){a(c)}finally{r.close()}}})}var Te="goal-ledger:retired-key:";async function Ot(t){await Ne("readwrite",e=>e.delete(t)),localStorage.removeItem(Te+t)}async function ce(t){if(t){try{localStorage.setItem(Te+t.id,"1")}catch{}await Ot(t.id)}}async function nt(t,e){if(t.extractable||t.algorithm.name!=="PBKDF2")throw new Error("\u4E0D\u652F\u6301\u6B64\u5BC6\u94A5\u3002");let n={id:crypto.randomUUID(),until:e==="month"?Date.now()+30*864e5:null};return await Ne("readwrite",a=>a.add({key:t,until:n.until},n.id)),n}async function rt(t){try{let e=await Ne("readonly",n=>n.get(t.id));if(Re(t)&&!localStorage.getItem(Te+t.id)&&e.until===t.until&&e.key.extractable===!1&&e.key.algorithm.name==="PBKDF2")return e.key}catch{}throw new Error("\u672C\u673A\u6388\u6743\u5DF2\u5931\u6548\uFF0C\u8BF7\u7528\u5907\u4EFD\u5BC6\u7801\u91CD\u65B0\u89E3\u9501\u3002")}function W(t){let e=t.getItem(O);if(e===null)return{raw:e,revision:0,state:null};try{let n=JSON.parse(e);if(!Number.isSafeInteger(n.revision)||n.revision<0)throw Error();return{raw:e,revision:n.revision,state:M(n.state)}}catch{throw Error("\u65E7\u8D26\u672C\u65E0\u6CD5\u8BFB\u53D6\uFF0C\u672A\u5199\u5165\u6216\u8986\u76D6\u4EFB\u4F55\u6570\u636E\u3002")}}function ot(t,e){let n=structuredClone(M(t));switch(e.type){case"entry":return M(Ee(n,e.entry));case"credit":return M(V(n,e.entry));case"statement":return M(Fe(n,e.method,e.statementDate,e.expectedAmount));case"repay":return M(Le(n,e.billId,e.installmentId,e.amount,e.date));case"allocate":return M(qe(n,e.goalId,e.amount));default:throw Error("\u4E0D\u652F\u6301\u8FD9\u9879\u6539\u52A8\uFF0C\u539F\u8D26\u672C\u672A\u5199\u5165\u3002")}}async function jt(t,e,n){return re(()=>{let a=W(t);if(!a.state||a.raw!==e.raw)throw Error("\u53E6\u4E00\u7A97\u53E3\u5DF2\u4FEE\u6539\u8D26\u672C\uFF0C\u8BF7\u5237\u65B0\u540E\u91CD\u8BD5\u3002");if(a.revision>=Number.MAX_SAFE_INTEGER)throw Error("\u8D26\u672C\u7248\u672C\u53F7\u65E0\u6CD5\u7EE7\u7EED\uFF0C\u8BF7\u5148\u4FDD\u7559\u5907\u4EFD\u3002");let i=ot(a.state,n),r=a.revision+1,c=JSON.stringify({revision:r,state:i});return t.setItem(O,c),{raw:c,revision:r,state:i}})}async function Kt(t,e,n){let a=await Ce(e);if(n.aborted)throw new DOMException("\u5DF2\u53D6\u6D88","AbortError");return Be(t,a,n)}var _=O+":github-v1";function de(t){let e=t.getItem(_);if(!e)return null;let n=JSON.parse(e);if(typeof n?.repo!="string"||!Number.isSafeInteger(n.id))throw Error("\u65E7\u8FDE\u63A5\u8BBE\u7F6E\u5F02\u5E38\uFF0C\u672A\u6539\u52A8\u8D26\u672C\u3002");return n}async function Ft(t,e,n){let a=t.getItem(_),i=de(t),r=e.resume===!0;if(r&&(!i?.trust||!i.box||!Re(i.trust)))throw Error("\u8BBE\u5907\u6388\u6743\u5DF2\u8FC7\u671F\uFF0C\u8BF7\u91CD\u65B0\u8FDE\u63A5\u3002");let c=r?await rt(i.trust):await Ce(e.password??""),s=e.token?.trim()||(i?.box?await ve(c,i.box,"token"):"");if(!/^github_pat_[a-zA-Z0-9_]+$/.test(s))throw Error("\u8BF7\u4F7F\u7528\u6388\u6743\u7ED9\u65E7\u8D26\u672C\u4ED3\u5E93\u7684 GitHub \u7EC6\u7C92\u5EA6\u4EE4\u724C\u3002");if(n.aborted)throw new DOMException("\u5DF2\u53D6\u6D88","AbortError");let o=await Be(s,c,n);if(i&&(o.repo!==i.repo||o.id!==i.id))throw Error("\u4ED3\u5E93\u4E0E\u65E7\u8FDE\u63A5\u4E0D\u540C\uFF0C\u672A\u6539\u52A8\u4E91\u7AEF\u3002");if(n.aborted||a!==t.getItem(_))throw new k;let f=i?.head===o.remote.head,y,l=!1;try{if(!r&&e.mode&&e.mode!=="once")try{y=await nt(c,e.mode)}catch{l=!0}let m=r?i?.trust:y,d=r?i?.box:y?await ie(c,s,"token"):i?.box;if(n.aborted||a!==t.getItem(_))throw new k;let u={id:o.id,repo:o.repo,head:i?.head??"",share:i?.share??o.remote.report,auto:!!i?.auto&&f,trust:m,box:d};return r||(t.setItem(_,JSON.stringify(u)),i?.trust&&i.trust.id!==m?.id&&ce(i.trust).catch(()=>{})),{cloud:o,profile:u,downgraded:l}}catch(m){throw y&&ce(y).catch(()=>{}),m}}async function _t(t,e=!1){let n=de(t);n&&(t.setItem(_,JSON.stringify({...n,auto:!1,trust:void 0,...e?{box:void 0}:{}})),n.trust&&await ce(n.trust))}function Gt(t,e,n){let a=de(t);if(!a||a.repo!==e.repo||a.id!==e.id||a.trust?.id!==e.trust?.id)throw new k;let i={...a,...n};return t.setItem(_,JSON.stringify(i)),i}async function $t(t,e){let n=W(t),a=await e.inspect(),i=a.backup?await e.pull(a):null;if(t.getItem(O)!==n.raw)throw new k;return{local:n,remote:a,preview:i}}async function qt(t,e,n,a){if(!a||!n.preview)throw Error("\u8BF7\u5148\u786E\u8BA4\u6062\u590D\u3002");if((await e.inspect()).head!==n.remote.head)throw new k;return re(()=>{let r=W(t);if(r.raw!==n.local.raw||r.revision>=Number.MAX_SAFE_INTEGER)throw new k;let c=M(structuredClone(n.preview.state));r.raw!==null&&t.setItem(O+":previous",r.raw);let s=r.revision+1,o=JSON.stringify({revision:s,state:c});return t.setItem(O,o),{raw:o,revision:s,state:c}})}async function Lt(t,e,n,a,i,r){if(!r)throw Error("\u8BF7\u5148\u786E\u8BA4\u4E0A\u4F20\u3002");let c=W(t);if(!c.state||c.raw!==n.raw)throw new k;return e.push(c.state,a,i,()=>t.getItem(O)===c.raw)}return ft(zt);})();
+</script><script>
 'use strict';
 var LedgerCore=(()=>{var Y=Object.defineProperty;var Ie=Object.getOwnPropertyDescriptor;var Me=Object.getOwnPropertyNames;var ke=Object.prototype.hasOwnProperty;var xe=(t,e)=>{for(var r in e)Y(t,r,{get:e[r],enumerable:!0})},Ae=(t,e,r,c)=>{if(e&&typeof e=="object"||typeof e=="function")for(let l of Me(e))!ke.call(t,l)&&l!==r&&Y(t,l,{get:()=>e[l],enumerable:!(c=Ie(e,l))||c.enumerable});return t};var Ce=t=>Ae(Y({},"__esModule",{value:!0}),t);var We={};xe(We,{accountBalance:()=>L,allocated:()=>ee,balance:()=>_,creditLabel:()=>Q,creditMethods:()=>P,creditSummary:()=>K,debt:()=>fe,freeCash:()=>te,getAccounts:()=>I,getCreditSettings:()=>ce,goalTarget:()=>ne,installmentRemaining:()=>C,monthlyCashFlow:()=>Se,parseDemoBackup:()=>ie,readBackupFile:()=>we,summarizeExpenses:()=>be});var Be=["credit-card","huabei"],de={"credit-card":"信用卡",huabei:"花呗"},ve={"credit-card":{enabled:!1,statementDay:25,dueDay:15},huabei:{enabled:!1,statementDay:1,dueDay:10}},Re="分期手续费",N=t=>Number.isSafeInteger(t)&&t>=0&&t<=1e11,ae=t=>Number.isInteger(t)&&t>=1&&t<=31,G=t=>t==="credit-card"||t==="huabei",J=t=>typeof t=="string"&&/^custom-[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/.test(t);function U(t,e){return G(e)||J(e)&&Object.hasOwn(t.creditSettings??{},e)}function P(t){return[...Be,...Object.keys(t.creditSettings??{}).filter(J)]}function Q(t,e){return G(e)?de[e]:t.creditSettings?.[e]?.name??"未知信用账户"}var W=t=>t.normalize("NFKC").trim().toLowerCase();function Ne(t,e){let r=I(t),c=new Set([...Object.values(de),...r.map(l=>l.name),"现金","餐补"].map(W));for(let[l,n]of Object.entries(e??{})){if(G(l))continue;if(!J(l)||r.some(d=>d.id===l))return"信用支付标识无效或与普通账户冲突";let a=n?.name;if(typeof a!="string"||!a.trim()||a!==a.trim()||a.length>20||/[\p{Cc}\p{Cf}]/u.test(a))return"请输入 1 至 20 个字符的信用支付名称";if(c.has(W(a)))return"「"+a+"」已是账户名称，请换一个名称或启用已有账户";c.add(W(a))}return""}var F=(t,e)=>t+":"+e.slice(0,7);function ce(t,e){let r=t.creditSettings?.[e]??(G(e)?ve[e]:void 0);if(!r)throw new Error("信用账户不存在，请重新选择");return{...r}}function X(t){let e=new Map,r=new Map;for(let c of t){if(!c.creditRefundOf||!c.creditMethod)continue;let l=c.amount;for(let n of c.creditAdjustments??[])e.set(n.allocationId,(e.get(n.allocationId)??0)+n.amount),l-=n.amount;r.set(c.creditMethod,(r.get(c.creditMethod)??0)+l)}return{byAllocation:e,available:r}}function V(t,e,r){let c=t.bills.filter(l=>l.creditMethod===e).reduce((l,n)=>l+(n.creditBalanceApplied??0),0);return(r.get(e)??0)-c}function Oe(t,e){let{byAllocation:r,available:c}=X(t.entries),l=new Map(P(t).map(d=>[d,V(t,d,c)])),n=new Map(t.bills.flatMap(d=>d.creditMethod&&d.creditStatementDate?[[F(d.creditMethod,d.creditStatementDate),d]]:[])),a=new Map;for(let d of t.entries){let o=d.creditMethod;if(!(!o||e&&o!==e))for(let u of d.creditSchedule??[]){let{statementDate:w,dueDate:s}=u,m=F(o,w),i=a.get(m);i||(i={method:o,statementDate:w,dueDate:s,principal:0,fee:0,total:0,payableOnConfirmation:0,refunds:0,items:[],bill:n.get(m)},a.set(m,i));let f=r.get(u.id)??0,g=u.amount-f;i.principal+=g,i.fee+=u.fee,i.total+=g+u.fee,i.refunds+=f,i.items.push({entry:d,allocation:u,amount:g,fee:u.fee})}}for(let d of a.values())d.total-=d.bill?.creditBalanceApplied??0,d.payableOnConfirmation=d.bill?d.total:Math.max(0,d.total-(l.get(d.method)??0));return[...a.values()].sort((d,o)=>d.statementDate.localeCompare(o.statementDate))}function Pe(t){return t.incomeSources.filter(e=>e.frequency==="monthly"&&/工资|薪(?:资|水|酬)|月薪|salary/i.test(e.name)).sort((e,r)=>Number(r.enabled&&!r.uncertain)-Number(e.enabled&&!e.uncertain)||r.amount-e.amount)[0]}function je(t,e=j()){let r=Pe(t);if(!r?.enabled||r.uncertain)return null;let c=r.day,l=e.slice(0,7)+"-01",n=$(l,0,c);return n>e?n:$(l,1,c)}function K(t,e=j()){let r=Oe(t),{available:c}=X(t.entries),l=je(t,e),n=new Date(e+"T00:00:00Z");n.setUTCDate(n.getUTCDate()+30);let a=l??n.toISOString().slice(0,10),d=[],o=0;for(let m of t.bills)if(!m.archived)for(let i of m.installments){let f=C(i);f&&(i.dueDate?d.push({kind:"confirmed",bill:m,item:i,amount:f,dueDate:i.dueDate}):o+=f)}let u=d.filter(m=>m.dueDate<a),w=u.reduce((m,i)=>m+i.amount,0),s=P(t).map(m=>{let i=r.filter(h=>h.method===m&&!h.bill),f=i.reduce((h,b)=>h+b.total,0),D=t.bills.filter(h=>h.creditMethod===m).reduce((h,b)=>h+Z(b),0),S=V(t,m,c),y=u.reduce((h,b)=>h+(b.kind==="confirmed"&&b.bill.creditMethod===m?b.amount:0),0),k=S,x=0;for(let h of i.sort((b,p)=>b.dueDate.localeCompare(p.dueDate))){let b=Math.min(k,h.total);k-=b;let p=h.total-b;if(!p)continue;let v={kind:"estimate",method:m,label:Q(t,m),statementDate:h.statementDate,dueDate:h.dueDate,amount:p};d.push(v),!(h.dueDate>=a)&&(u.push(v),x+=p)}return{method:m,unbilled:f,billed:D,creditBalance:S,dueBeforePayday:y,unbilledDueBeforePayday:x,total:D+Math.max(0,f-S)}});return{unbilled:s.reduce((m,i)=>m+i.unbilled,0),billed:s.reduce((m,i)=>m+i.billed,0),creditBalance:s.reduce((m,i)=>m+i.creditBalance,0),total:s.reduce((m,i)=>m+i.total,0),methods:s,nextPayday:l,cutoff:a,undated:o,scheduled:d.sort((m,i)=>m.dueDate.localeCompare(i.dueDate)),payments:u.sort((m,i)=>m.dueDate.localeCompare(i.dueDate)),dueBeforePayday:w,unbilledDueBeforePayday:s.reduce((m,i)=>m+i.unbilledDueBeforePayday,0)}}function se(t,e){let r=i=>{throw new Error("信用支付数据无效："+i)};if(t.creditSettings!==void 0){(!t.creditSettings||typeof t.creditSettings!="object"||Array.isArray(t.creditSettings))&&r("账单设置格式错误");let i=Ne(t,t.creditSettings);i&&r(i);for(let[f,g]of Object.entries(t.creditSettings))(!U(t,f)||!g||typeof g.enabled!="boolean"||!ae(g.statementDay)||!ae(g.dueDay))&&r("账单日和还款日需在1至31之间")}let c=new Set(e),l=new Map,n=new Map,a=new Map,d=new Map,o=new Map;for(let i of t.entries){let{creditMethod:f,creditSchedule:g,creditRefundOf:D,creditFeeOf:S,creditAdjustments:y}=i,k=[g,D,S].filter(p=>p!==void 0).length;if(f===void 0){(k||y!==void 0)&&r("信用流水缺少支付方式");continue}if((!U(t,f)||i.kind!=="expense"||i.accountId!==void 0||k!==1||[i.goalId,i.sourceId,i.period,i.transferId,i.billId,i.installmentId,i.fundGoalId].some(p=>p!==void 0)||D===void 0&&y!==void 0)&&r("信用流水含账户、还款或关联冲突"),S!==void 0&&((!S||typeof S!="string"||o.has(S)||i.category!==Re)&&r("分期手续费关联错误"),o.set(S,i)),g===void 0)continue;(!Array.isArray(g)||!g.length||g.length>600)&&r("信用消费的分期明细缺失");let x=0,h=0,b="";for(let p of g){(!p||typeof p.id!="string"||!p.id||c.has(p.id)||!N(p.amount)||p.amount<=0||!N(p.fee)||!M(p.statementDate)||!M(p.dueDate)||p.statementDate<i.date||p.dueDate<=p.statementDate||p.statementDate.slice(0,7)<=b)&&r("信用消费的分期金额、账单日或还款日错误");let v=F(f,p.statementDate),R=a.get(v);R?((R.statementDate!==p.statementDate||R.dueDate!==p.dueDate)&&r("同一账单周期日期不一致"),R.allocations.push(p)):a.set(v,{statementDate:p.statementDate,dueDate:p.dueDate,allocations:[p]}),c.add(p.id),l.set(p.id,p),x+=p.amount,h+=p.fee,b=p.statementDate.slice(0,7)}(x!==i.amount||!N(x+h)||h>0&&g.length<2)&&r("信用消费本金与分期明细不符"),n.set(i.id,i),h&&d.set(i.id,{method:f,amount:h,date:i.date,isPurchase:!0})}let u=new Map;for(let i of t.entries){if(i.creditRefundOf===void 0)continue;let f=n.get(i.creditRefundOf);(!f||f.creditMethod!==i.creditMethod||f.category!==i.category||i.date<f.date||!Array.isArray(i.creditAdjustments))&&r("退款须关联同一类别和方式的原消费");let g=new Set(f.creditSchedule.map(y=>y.id)),D=0;for(let y of i.creditAdjustments)(!y||!g.delete(y.allocationId)||!N(y.amount)||y.amount<=0)&&r("退款抵扣明细无效"),D+=y.amount;let S=(u.get(f.id)??0)+i.amount;(D>i.amount||S>f.amount)&&r("退款金额超出原消费"),u.set(f.id,S)}let{byAllocation:w,available:s}=X(t.entries);for(let[i,f]of w)f>l.get(i).amount&&r("分期退款抵扣超过本期本金");let m=new Set;for(let i of t.bills){let{creditMethod:f,creditStatementDate:g,creditConfirmedOn:D,creditBalanceApplied:S,creditInstallmentFee:y,creditOriginalInstallmentId:k}=i;if(f!==void 0&&!U(t,f)&&r("账单关联的支付方式无效"),g===void 0){([D,S,y,k].some(E=>E!==void 0)||i.installments.some(E=>E.creditReduction!==void 0))&&r("信用账单抵扣或分期数据缺少确认账单");continue}(!f||i.archived||i.goalId||!M(g)||!D||!M(D)||D<g||D>j()||S!==void 0&&!N(S)||y!==void 0&&!N(y)||k!==void 0&&(y===void 0||k!==i.installments[0].id||C(i.installments[0])!==0))&&r("确认账单日期、状态或金额无效");let x=F(f,g),h=a.get(x);(!h||h.statementDate!==g||m.has(x))&&r("同一账单周期重复确认或缺少消费"),m.add(x);let b=h.allocations.reduce((E,A)=>E+A.amount,0),p=h.allocations.reduce((E,A)=>E+A.fee,0),R=h.allocations.reduce((E,A)=>E+(w.get(A.id)??0),0)+(S??0),De=i.installments.reduce((E,A)=>E+(A.creditReduction??0),0),Ee=i.installments.reduce((E,A)=>E+A.amount,0);(i.principal!==b||Ee!==b+p+(y??0)||De!==R||y===void 0&&(i.kind!=="single"||i.installments[0].dueDate!==h.dueDate)||y!==void 0&&(i.kind!=="installment"||i.installments.length<(k?3:2)||i.installments.some(E=>E.dueDate===null)))&&r("确认账单未与原本金、还款和退款对平"),y&&d.set(i.id,{method:f,amount:y,date:g,isPurchase:!1})}P(t).some(i=>V(t,i,s)<0)&&r("已使用的退款余额超过该方式可用的退款额"),d.size!==o.size&&r("缺少分期手续费流水或手续费被重复记账");for(let[i,f]of d){let g=o.get(i);(!g||g.creditMethod!==f.method||g.amount!==f.amount||(f.isPurchase?g.date!==f.date:g.date<f.date))&&r("分期手续费流水无法对账")}}var le=()=>crypto.randomUUID();function j(){let t=new Date;return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`}function M(t){if(!/^\d{4}-\d{2}-\d{2}$/.test(t))return!1;let e=new Date(t+"T12:00:00");return!isNaN(+e)&&`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,"0")}-${String(e.getDate()).padStart(2,"0")}`===t}function $(t,e,r){if(!M(t)||!Number.isInteger(e))throw new Error("日期无效");let[c,l,n]=t.split("-").map(Number),a=new Date(c,l-1+e+1,0);return`${a.getFullYear()}-${String(a.getMonth()+1).padStart(2,"0")}-${String(Math.min(r??n,a.getDate())).padStart(2,"0")}`}function H(t,e){return t.frequency==="monthly"?e.slice(0,7):t.frequency==="quarterly"?`${e.slice(0,4)}-Q${Math.ceil(Number(e.slice(5,7))/3)}`:t.frequency==="yearly"?e.slice(0,4):t.date}function I(t){let e=(t.accounts??[{id:"cash",name:"现金",kind:"cash",openingBalance:0}]).map(r=>r.id==="cash"?{...r,openingBalance:t.openingBalance}:r);if(!e.some(r=>r.kind==="meal")){let r="meal";for(;e.some(c=>c.id===r);)r+="-subsidy";e.push({id:r,name:"餐补",kind:"meal",openingBalance:0})}return e}function L(t,e){let r=I(t).find(c=>c.id===e);if(!r)throw new Error("账户不存在");return r.openingBalance+t.entries.filter(c=>!c.creditMethod&&(c.accountId??"cash")===e).reduce((c,l)=>c+(l.kind==="income"?l.amount:-l.amount),0)}function _(t){return I(t).filter(e=>e.kind==="cash").reduce((e,r)=>e+L(t,r.id),0)}function ee(t){return t.goals.reduce((e,r)=>e+r.allocated,0)}function te(t){return _(t)-ee(t)}function ne(t){return(t.mode==="full"?t.price:t.down)+t.fees}function C(t){return t.amount-t.paid-(t.creditReduction??0)}function Z(t){return t.archived?0:t.installments.reduce((e,r)=>e+C(r),0)}function fe(t){return t.bills.filter(e=>!e.creditMethod).reduce((e,r)=>e+Z(r),0)+K(t).total}function ue(t,e,r,c,l=0,n=[]){if(!Number.isSafeInteger(t)||t<=0)throw new Error("分期本金需大于零");if(!Number.isInteger(e)||e<1||e>600)throw new Error("期数需为1至600的整数");if(!M(r))throw new Error("请填写首期还款日");let a;if(c==="free"){let d=Math.floor(t/e);a=Array.from({length:e},(o,u)=>u===e-1?t-d*(e-1):d)}else if(c==="fixed"){if(!Number.isSafeInteger(l)||l<=0)throw new Error("每期金额需大于零");if(l*e<t)throw new Error("各期合计不能低于剩余本金");a=Array(e).fill(l)}else{if(n.length!==e||n.some(d=>!Number.isSafeInteger(d)||d<=0))throw new Error("请逐期填写有效金额，数量需与期数一致");if(n.reduce((d,o)=>d+o,0)<t)throw new Error("各期合计不能低于剩余本金");a=n}if(a.some(d=>d<=0))throw new Error("每期金额不能小于一分钱，请减少期数");return a.map((d,o)=>({id:le(),amount:d,dueDate:$(r,o),paid:0}))}function Te(t,e){return ue(t.price-t.down,t.periods,e,t.financeMode,t.monthly,t.manualAmounts)}function T(t){let e=n=>{throw new Error(n)},r=n=>Number.isSafeInteger(n)&&n>=0&&n<=1e11;(!t||t.version!==2||!Array.isArray(t.goals)||!Array.isArray(t.entries)||!Array.isArray(t.bills)||!Array.isArray(t.incomeSources))&&e("备份格式不正确"),(!r(t.openingBalance)||!r(t.livingBudget))&&e("余额或预算无效"),t.accounts!==void 0&&(!Array.isArray(t.accounts)||!t.accounts.some(n=>n.id==="cash"&&n.kind==="cash")||t.accounts.some(n=>!n.id||!n.name?.trim()||!["cash","meal"].includes(n.kind)||!r(n.openingBalance))||new Set(t.accounts.map(n=>n.id)).size!==t.accounts.length)&&e("账户设置无效");let c=[...t.goals,...t.bills,...t.entries,...t.incomeSources,...t.bills.flatMap(n=>n.installments??[])].map(n=>n.id);(c.some(n=>typeof n!="string"||!n)||new Set(c).size!==c.length)&&e("记录标识重复或无效");for(let n of t.incomeSources)(!n.name?.trim()||!r(n.amount)||n.amount<=0||!["monthly","quarterly","yearly","once"].includes(n.frequency)||!Number.isInteger(n.day)||n.day<1||n.day>31||!M(n.date)||["enabled","forecast","uncertain"].some(a=>typeof n[a]!="boolean"))&&e("收入来源设置无效");for(let n of t.goals)(!n.name?.trim()||!n.category||!r(n.price)||n.price===0&&!(n.purchased&&n.mode==="full"&&n.allocated===0)||!r(n.down)||!r(n.fees)||!r(n.allocated)||!M(n.deadline)||!["full","installment"].includes(n.mode)||!["free","fixed","manual"].includes(n.financeMode)||!Number.isInteger(n.priority)||n.priority<1||typeof n.purchased!="boolean"||!r(n.monthly)||!Array.isArray(n.manualAmounts)||n.allocated>ne(n)||n.purchased&&n.allocated!==0)&&e("目标设置无效"),n.mode==="installment"&&(n.down>=n.price&&e("首付需低于价格，全额支付请选择全款"),Te(n,n.deadline));for(let n of t.bills){(n.archived!==void 0&&typeof n.archived!="boolean"||!n.name?.trim()||!["single","installment"].includes(n.kind)||!r(n.principal)||n.principal<=0||!Array.isArray(n.installments)||!n.installments.length||n.kind==="single"&&n.installments.length!==1||n.installments.length>600)&&e("账单格式无效"),n.goalId&&!t.goals.some(a=>a.id===n.goalId&&a.purchased)&&e("账单关联目标无效"),n.installments.reduce((a,d)=>a+d.amount,0)<n.principal&&e("还款合计低于本金");for(let a of n.installments)(!r(a.amount)||a.amount<=0||!r(a.paid)||a.creditReduction!==void 0&&!r(a.creditReduction)||C(a)<0||a.dueDate!==null&&!M(a.dueDate))&&e("分期金额或日期无效")}for(let n of t.entries){(!n.name?.trim()||!["income","expense","repayment"].includes(n.kind)||!r(n.amount)||n.amount<=0||!M(n.date))&&e("流水数据无效"),n.date>j()&&e("实际流水日期不能晚于今天，请将未来收支保留为计划");let a=n.creditMethod===void 0?I(t).find(d=>d.id===(n.accountId??"cash")):void 0;if((n.creditMethod===void 0&&!a||n.kind==="repayment"&&a?.kind!=="cash")&&e("流水账户无效"),(n.category!==void 0&&typeof n.category!="string"||n.note!==void 0&&typeof n.note!="string")&&e("类别或备注格式无效"),n.fundGoalId?(!t.goals.some(d=>d.id===n.fundGoalId)||n.kind==="income"||a?.kind!=="cash"||!r(n.fundReleased??0)||(n.fundReleased??0)>n.amount)&&e("专款扣减信息无效"):(n.fundReleased??0)!==0&&e("专款扣减缺少关联"),n.sourceId){let d=t.incomeSources.find(o=>o.id===n.sourceId);(n.kind!=="income"||!d||a?.kind!=="cash"||n.period!==H(d,n.date))&&e("收入来源关联无效")}n.goalId&&!t.goals.some(d=>d.id===n.goalId&&d.purchased)&&e("购买流水关联无效"),n.kind==="repayment"&&(t.bills.find(o=>o.id===n.billId)?.installments.some(o=>o.id===n.installmentId)||e("还款流水关联无效"))}se(t,c);let l=new Set(t.entries.filter(n=>n.transferId!==void 0).map(n=>n.transferId));for(let n of l){let a=t.entries.filter(u=>u.transferId===n),d=a.find(u=>u.kind==="expense"),o=a.find(u=>u.kind==="income");(typeof n!="string"||!n||a.length!==2||!d||!o||d.amount!==o.amount||d.date!==o.date||d.accountId===o.accountId||a.some(u=>u.sourceId||u.billId||u.goalId||u.fundGoalId)||I(t).find(u=>u.id===d.accountId)?.kind!==I(t).find(u=>u.id===o.accountId)?.kind)&&e("转账两端记录不一致")}for(let n of t.bills)for(let a of n.installments)t.entries.filter(o=>o.kind==="repayment"&&o.billId===n.id&&o.installmentId===a.id).reduce((o,u)=>o+u.amount,0)!==a.paid&&e("账单已还金额与流水不一致");return I(t).some(n=>L(t,n.id)<0)&&e("账户余额不足"),(_(t)<0||te(t)<0)&&e("余额不足或目标资金重复分配"),t}var B=t=>Number.isSafeInteger(t)&&t>=0,O=t=>{if(typeof t!="string"||!/^\d{4}-\d{2}-\d{2}$/.test(t))return!1;let e=new Date(`${t}T00:00:00Z`);return Number.isFinite(e.getTime())&&e.toISOString().slice(0,10)===t},qe=t=>typeof t=="string"&&/^\d{4}-\d{2}-\d{2}T/.test(t)&&Number.isFinite(Date.parse(t))&&O(t.slice(0,10)),Fe=()=>{let t=new Date;return`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};var q=(t,e)=>t.accounts.find(r=>r.id===e),pe=(t,e)=>t.bills.find(r=>r.id===e),me=(t,e)=>t.goals.find(r=>r.id===e);var $e=100,Ge=5e4,Ke=5e3,Le=1e3;function re(t,e){let r=q(t,e);if(!r)throw new Error(`找不到账户：${e}`);return t.transactions.reduce((c,l)=>l.accountId===e?l.type==="income"?c+l.amount:c-l.amount:l.type==="transfer"&&l.toAccountId===e?c+l.amount:c,r.openingBalance)}function ge(t){return t.accounts.filter(e=>e.kind==="cash").reduce((e,r)=>e+re(t,r.id),0)}function he(t,e){let r=typeof e=="string"?pe(t,e):e;if(!r)throw new Error(`找不到账单：${typeof e=="string"?e:e.id}`);let c=t.transactions.reduce((l,n)=>n.type==="repayment"&&n.billId===r.id?l+n.amount:l,0);return Math.max(0,r.amount-c)}function _e(t){return t.bills.reduce((e,r)=>e+he(t,r),0)}function ze(t,e,r){if(!e||typeof e!="object")throw new Error("流水格式无效");if(typeof e.id!="string"||!e.id.trim()||e.id!==r&&t.transactions.some(n=>n.id===e.id))throw new Error("流水编号不能为空且必须唯一");if(!["income","expense","repayment","transfer"].includes(e.type))throw new Error("流水类型无效");if(!B(e.amount)||e.amount<=0)throw new Error("金额必须是正整数分");if(!O(e.date)||!qe(e.createdAt))throw new Error("流水日期格式无效");if(e.date>Fe())throw new Error("未来日期不能登记为已发生流水");if(typeof e.accountId!="string"||!q(t,e.accountId))throw new Error("找不到付款账户");if(typeof e.category!="string"||!e.category.trim())throw new Error("请选择流水类别");if(typeof e.note!="string")throw new Error("备注格式无效");for(let n of["toAccountId","billId","planKey","goalId"])if(e[n]!==void 0&&typeof e[n]!="string")throw new Error("流水关联字段格式无效");let c=q(t,e.accountId);if(e.type==="transfer"){if(!e.toAccountId||e.toAccountId===e.accountId||!q(t,e.toAccountId))throw new Error("转账需要选择另一个有效账户");if(e.billId)throw new Error("转账不能关联还款账单");if(c.kind!==q(t,e.toAccountId).kind)throw new Error("现金账户和餐补账户不能互相转账")}else if(e.toAccountId)throw new Error("只有转账流水可以设置转入账户");if(e.type==="repayment"&&c.kind==="meal")throw new Error("餐补账户不能用于还款");if(e.billId){if(e.type!=="repayment"||!pe(t,e.billId))throw new Error("账单只能关联有效的还款流水");let n={...t,transactions:t.transactions.filter(a=>a.id!==r)};if(e.amount>he(n,e.billId))throw new Error("还款金额超过账单剩余金额")}if(e.goalId&&!me(t,e.goalId))throw new Error("找不到关联目标");if(e.goalReleased!==void 0){if(!B(e.goalReleased)||e.goalReleased>e.amount)throw new Error("目标专款释放金额无效");if(!e.goalId||!["expense","repayment"].includes(e.type)||c.kind!=="cash")throw new Error("目标专款释放必须关联现金账户的消费或还款");if(!me(t,e.goalId))throw new Error("找不到专款对应目标")}if(e.planKey&&t.transactions.some(n=>n.id!==r&&n.planKey===e.planKey))throw new Error("这笔计划事项已经确认过");let l=re({...t,transactions:t.transactions.filter(n=>n.id!==r)},e.accountId);if(e.type!=="income"&&l<e.amount)throw new Error(c.kind==="cash"?"可用现金不足":"账户余额不足")}function z(t,e){let r=new Set;for(let c of t){if(typeof c.id!="string"||!c.id.trim()||r.has(c.id))throw new Error(`${e}编号不能为空且必须唯一`);r.add(c.id)}}function ye(t){if(!t||typeof t!="object")throw new Error("备份内容格式无效");let e=t;if(e.version!==1||!Array.isArray(e.accounts)||!Array.isArray(e.transactions)||!Array.isArray(e.bills)||!Array.isArray(e.goals)||!e.settings||typeof e.settings!="object")throw new Error("备份版本不支持或内容不完整");if(e.accounts.length>$e||e.transactions.length>Ge||e.bills.length>Ke||e.goals.length>Le)throw new Error("备份记录数量超出限制");for(let o of e.transactions)if(!o||typeof o!="object"||typeof o.id!="string"||typeof o.type!="string"||typeof o.date!="string"||typeof o.accountId!="string"||typeof o.category!="string"||typeof o.note!="string"||typeof o.createdAt!="string"||o.toAccountId!==void 0&&typeof o.toAccountId!="string"||o.billId!==void 0&&typeof o.billId!="string"||o.planKey!==void 0&&typeof o.planKey!="string"||o.goalId!==void 0&&typeof o.goalId!="string")throw new Error("备份中的流水字段格式无效");for(let o of e.accounts)if(!o||typeof o!="object")throw new Error("账户记录格式无效");for(let o of e.bills)if(!o||typeof o!="object")throw new Error("账单记录格式无效");for(let o of e.goals)if(!o||typeof o!="object")throw new Error("目标记录格式无效");z(e.accounts,"账户"),z(e.transactions,"流水"),z(e.bills,"账单"),z(e.goals,"目标");for(let o of e.accounts)if(typeof o.name!="string"||!o.name.trim()||!["cash","meal"].includes(o.kind)||!B(o.openingBalance))throw new Error("账户信息无效");for(let o of e.bills)if(typeof o.name!="string"||!o.name.trim()||!B(o.amount)||o.amount<=0||o.dueDate!==null&&!O(o.dueDate))throw new Error("账单信息无效");for(let o of e.goals)if(typeof o.name!="string"||!o.name.trim()||!B(o.target)||!B(o.allocated)||o.allocated>o.target||!O(o.deadline)||o.parent&&!e.goals.some(u=>u.id===o.parent))throw new Error("目标信息无效");let r=new Map(e.goals.map(o=>[o.id,o]));for(let o of e.goals){let u=new Set([o.id]),w=o.parent;for(;w;){if(u.has(w))throw new Error("目标层级不能形成循环");u.add(w),w=r.get(w)?.parent}}for(let o of e.goals){let u=e.goals.filter(s=>s.parent===o.id),w=u.reduce((s,m)=>s+m.target,0);if(u.length&&(!Number.isSafeInteger(w)||o.allocated!==0||w!==o.target))throw new Error("父目标只能汇总子目标，且子目标金额必须与父目标一致")}let c=["salary","quarterlyMonthly","provident","mealAllowance","livingBudget","waterMonthly","annualBonus","redPacket","carPrice","carDown"];for(let o of c)if(!B(e.settings[o]))throw new Error(`设置数值无效：${o}`);if(!Number.isFinite(e.settings.carRate)||e.settings.carRate<0||!O(e.settings.carDeadline)||!O(e.settings.planStart))throw new Error("设置内容无效");if(e.settings.carDown>e.settings.carPrice||!Number.isSafeInteger(e.settings.salary+e.settings.quarterlyMonthly+e.settings.provident))throw new Error("收入或购车金额超出有效范围");let l={...e,transactions:[]},n=[...e.transactions].sort((o,u)=>o.date.localeCompare(u.date)||o.createdAt.localeCompare(u.createdAt));for(let o of n)ze(l,o),l.transactions.push(o);let a=e.transactions.reduce((o,u)=>o+u.amount,0);if(!Number.isSafeInteger(a))throw new Error("流水金额合计超出安全范围");for(let o of e.accounts)if(!Number.isSafeInteger(re(e,o.id)))throw new Error("账户余额超出安全金额范围");let d=e.goals.reduce((o,u)=>o+u.allocated,0);if(!Number.isSafeInteger(d)||d>ge(e))throw new Error("目标分配总额超过实际可用现金");if(!Number.isSafeInteger(_e(e))||!Number.isSafeInteger(ge(e)))throw new Error("账户或待还合计超出安全金额范围");return e}function oe(t){let e=ye(structuredClone(t)),r=e.accounts.find(s=>s.kind==="cash"),c=s=>s===r?.id?"cash":"legacy:account:"+s,l=e.accounts.map(s=>({...s,id:c(s.id)}));r||l.unshift({id:"cash",name:"现金",kind:"cash",openingBalance:0});let n=e.goals.filter(s=>!e.goals.some(m=>m.parent===s.id)).map((s,m)=>({id:"legacy:goal:"+s.id,name:s.name,category:"自定义",price:s.target,fees:0,deadline:s.deadline,mode:"full",down:0,periods:1,financeMode:"free",monthly:0,manualAmounts:[],allocated:s.allocated,priority:m+1,purchased:s.target===0})),a=s=>n.find(m=>m.id==="legacy:goal:"+s)?.id,d=e.bills.map(s=>({id:"legacy:bill:"+s.id,name:s.name,kind:"single",principal:s.amount,installments:[{id:"legacy:installment:"+s.id,amount:s.amount,dueDate:s.dueDate,paid:0}]})),o=[],u=[["salary","工资",e.settings.salary,"monthly",8,!0],["quarterly","季度奖",e.settings.quarterlyMonthly*3,"quarterly",28,!1],["provident","公积金提取",e.settings.provident,"monthly",8,!1],["annualBonus","年终奖",e.settings.annualBonus,"yearly",28,!1]];for(let[s,m,i,f,g,D]of u)i>0&&o.push({id:"legacy:source:"+s,name:m,amount:i,frequency:f,day:g,date:e.settings.planStart,uncertain:s!=="salary",enabled:D,forecast:D});let w=[];for(let s of e.transactions){let m={id:"legacy:entry:"+s.id,amount:s.amount,date:s.date,name:s.category,category:s.category,note:s.note,accountId:c(s.accountId)};if(s.type==="transfer"){let f="legacy:transfer:"+s.id;w.push({...m,kind:"expense",category:"账户转出",transferId:f},{...m,id:m.id+":in",kind:"income",accountId:c(s.toAccountId),category:"账户转入",transferId:f});continue}let i={...m,kind:s.type};if(s.type==="repayment"){let f=d.find(g=>g.id==="legacy:bill:"+s.billId);f||(f={id:"legacy:unlinked-bill:"+s.id,name:"旧版未关联还款",kind:"single",principal:s.amount,installments:[{id:"legacy:unlinked-installment:"+s.id,amount:s.amount,dueDate:s.date,paid:0}]},d.push(f)),f.installments[0].paid+=s.amount,i.billId=f.id,i.installmentId=f.installments[0].id,i.name=f.name}if(s.goalId&&a(s.goalId)&&["expense","repayment"].includes(s.type)&&(i.fundGoalId=a(s.goalId),i.fundReleased=s.goalReleased??0),s.type==="income"&&e.accounts.find(f=>f.id===s.accountId)?.kind==="cash"){let f=o.find(g=>s.planKey?.startsWith(g.id.replace("legacy:source:","")+":")||s.planKey===g.id.replace("legacy:source:",""));f&&(i.sourceId=f.id,i.period=H(f,s.date))}w.push(i)}return T({version:2,openingBalance:r?.openingBalance??0,livingBudget:e.settings.livingBudget,accounts:l,incomeSources:o,goals:n,bills:d,entries:w})}function ie(t){let e;try{e=JSON.parse(t)}catch{throw new Error("文件不是有效的JSON备份")}if(!e||typeof e!="object")throw new Error("Demo备份格式不正确");let r=e,c=r.version===2?r:r.state&&typeof r.state=="object"?r.state:null;if(r.version===1)return oe(r);if(r.state&&typeof r.state=="object"&&r.state.version===1)return oe(r.state);if(!c||c.version!==2)throw new Error("备份版本不支持或内容不完整");return T(c)}async function we(t){if(t.size>5e6)throw new Error("备份文件过大");return ie(await t.text())}function Se(t,e){let r=new Set(I(t).filter(a=>a.kind==="cash").map(a=>a.id)),c=0,l=0,n=0;for(let a of t.entries)!a.date.startsWith(e)||a.transferId||a.creditMethod||!r.has(a.accountId??"cash")||(a.kind==="income"?c+=a.amount:a.kind==="expense"?l+=a.amount:n+=a.amount);return{income:c,expense:l,repayment:n,outflow:l+n,net:c-l-n}}function Ye(t){return t.kind!=="expense"||t.transferId?null:t.category?.trim()||"未分类"}function Ue(t){return t.creditRefundOf?-t.amount:t.amount}function be(t,e){let r=new Map,c=0,l=0;for(let d of t){if(d.date.slice(0,7)!==e)continue;let o=Ye(d);if(o===null)continue;let u=Ue(d);r.set(o,(r.get(o)??0)+u),c+=u,l++}let n=[...r.values()].reduce((d,o)=>d+Math.max(0,o),0),a=[...r].map(([d,o])=>{let u=o>0?o/n*100:0;return{category:d,amount:o,percent:u,percentText:o<=0?"—":u<.1?"<0.1%":u.toFixed(1)+"%"}}).sort((d,o)=>o.amount-d.amount||d.category.localeCompare(o.category,"zh-CN"));return{total:c,count:l,categories:a}}return Ce(We);})();
 
@@ -651,7 +649,7 @@ function projectLedger(s,asOf){
   const id=a.kind==='meal'&&!map.has('@meal')?'meal':a.id==='cash'?'cash':'acct'+i;
   if(id==='meal')map.set('@meal',id);
   map.set(a.id,id);
-  return {id,name:a.name,kind:a.kind,opening:a.openingBalance,desc:a.kind==='meal'?'福利账户':'现金账户',skin:a.kind==='meal'?'lilac':['red','mint','blue','violet'][i%4],mark:a.kind==='meal'?'meal':'wallet'}
+  return {id,canonicalId:a.id,name:a.name,kind:a.kind,opening:a.openingBalance,desc:a.kind==='meal'?'福利账户':'现金账户',skin:a.kind==='meal'?'lilac':['red','mint','blue','violet'][i%4],mark:a.kind==='meal'?'meal':'wallet'}
  });
  const primary=accounts.find(a=>a.id==='cash')||accounts.find(a=>a.kind==='cash');
  if(!primary)throw Error('缺少现金账户');
@@ -667,7 +665,7 @@ const settings=core.getCreditSettings(s,m.method),cycles={};
    const key=b.creditStatementDate.slice(0,7);
    if(cycles[key])cycles[key].closed=true
   }
-  accounts.push({id,kind:'debt',name:core.creditLabel(s,m.method),opening:0,desc:m.method==='credit-card'?'信用卡':'信用账户',mark:m.method==='huabei'?'ali':'card',skin:['coal','blue','violet','mint'][i%4],enabled:settings.enabled,statementDay:settings.statementDay,dueDay:settings.dueDay,cycles,creditLeft:Math.max(0,m.creditBalance-m.unbilled)})
+  accounts.push({id,canonicalMethod:m.method,kind:'debt',name:core.creditLabel(s,m.method),opening:0,desc:m.method==='credit-card'?'信用卡':'信用账户',mark:m.method==='huabei'?'ali':'card',skin:['coal','blue','violet','mint'][i%4],enabled:settings.enabled,statementDay:settings.statementDay,dueDay:settings.dueDay,cycles,creditLeft:Math.max(0,m.creditBalance-m.unbilled)})
  });
  const debtMap=new Map(s.bills.map(b=>[b.id,creditMap.get(b.creditMethod)]));
  const records=s.entries.map((e,i)=>{
@@ -687,14 +685,14 @@ const settings=core.getCreditSettings(s,m.method),cycles={};
   const part=bill&&bill.installments.length>1?'第'+(bill.installments.findIndex(x=>x.id===line.item.id)+1)+'期':'';
   return {id:i+1,d:line.dueDate?asDay(line.dueDate):null,name:est?line.label+'预计还款':bill.name+part,
    debtId:creditMap.get(est?line.method:bill.creditMethod),k:est?'card':part?'book':'card',
-   billNo:bill?s.bills.indexOf(bill):undefined,periods:bill?.installments.length,period:bill?bill.installments.indexOf(line.item)+1:undefined,
+   canonicalBill:bill?.id,canonicalInstallment:line.item?.id,billNo:bill?s.bills.indexOf(bill):undefined,periods:bill?.installments.length,period:bill?bill.installments.indexOf(line.item)+1:undefined,
    statement:est?asDay(line.statementDate):undefined,type:est?'预计':'还款',amount:line.amount,source:primary.id}
  });
  const looks=[['#538ee9','#255da7'],['#45ba98','#13735f'],['#ae8dec','#6446b0'],['#ed9369','#ad4934']];
  const goals=s.goals.slice().sort((a,b)=>a.priority-b.priority).map((g,i)=>{
   const k=/首付|车辆/.test(g.name+g.category)?'car':/购车|杂费/.test(g.name)?'wallet':/储蓄|存款/.test(g.name)?'coin':/旅行/.test(g.name)?'plane':'pc';
   const [blue,dark]=looks[i%looks.length];
-  return {name:g.name,saved:g.allocated,target:core.goalTarget(g),deadline:g.deadline,purchased:!!g.purchased,k,blue,dark}
+  return {canonicalId:g.id,name:g.name,saved:g.allocated,target:core.goalTarget(g),deadline:g.deadline,purchased:!!g.purchased,k,blue,dark}
  });
  const result={asOf,accounts,records,bills,goals,budget:s.livingBudget,cutoff:asDay(summary.cutoff),payday:!!summary.nextPayday,
   billCount:s.bills.length,archived:s.bills.filter(b=>b.archived).length};
@@ -1829,6 +1827,9 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])document.ad
 
 function perform(action,origin){
  const [a,v]=action.split(':'),n=Number(v);
+ if(['importData','legacy','legacyExport','compatRefresh','compatRestore','compatPush','compatLock','compatForget','compatAuto'].includes(a))return Cloud.action(a);
+ if(['addAccount','editCard','deleteAsk','deleteConfirm','restoreCard','manageOne','transfer','adjust','pauseBill','cancelBill','restoreBill','askCancel'].includes(a))return Cloud.legacyPage();
+ if(a==='pay'){const b=bills.find(x=>x.id===n);if(b?.canonicalBill&&b?.canonicalInstallment)return Cloud.commit({type:'repay',billId:b.canonicalBill,installmentId:b.canonicalInstallment,amount:b.amount,date:isoDate(now)},'已还款');return Cloud.legacyPage();}
  switch(a){
  case 'go':if(v==='purse'){if(panes[idx]==='purse'){if(activeId)switchCard('');else $('#p'+idx).firstChild.scrollTop=0}else bankAction('openWallet')}else go(v);break;
  case 'step':step(n);break;
@@ -1921,19 +1922,17 @@ document.addEventListener('input',e=>{if(!e.target.matches('.query'))return;q=e.
 document.addEventListener('change',e=>{if(!e.target.closest('.filters'))return;if(e.target.name==='kind')kind=e.target.value;else filter=e.target.value;draw()});
 dlg.addEventListener('submit',e=>{
  e.preventDefault();if(e.target.id==='connect8')return Cloud.login(e.target);const f=new FormData(e.target),amount=Math.round(Number(f.get('amount'))*100),error=t=>dlg.querySelector('.bad').textContent=t;
- if(['bankEdit','bankTransfer','bankAdjust'].includes(e.target.id))return bankSubmit(f,e.target.id,error);
+ if(['bankEdit','bankTransfer','bankAdjust'].includes(e.target.id))return Cloud.legacyPage();
  if(e.target.id==='entry'){
   const row=entryData(f);
   if(row.error)return error(row.error);
-  if(row.account==='debt')postCredit(row);
-  records.unshift({...row,id:uid++});
-  records.sort((a,b)=>b.d-a.d||b.id-a.id);
-  if(panes[idx]==='plan'){annual=false;pick=row.d;month=monthOf(row.d)}
-  const account=findCard(row.source);
-  done((row.type==='收入'?'收入已记入':'支出已记入')+account.name);return
+  const account=findCard(row.source), entry={id:crypto.randomUUID(),kind:row.type==='收入'?'income':'expense',amount:row.amount,date:isoDate(row.d),name:row.name,category:(row.type==='收入'?incomeCats:cats)[row.k],time:row.time};
+  if(account.canonicalMethod)return Cloud.commit({type:'credit',entry:{...entry,creditMethod:account.canonicalMethod}},'已记信用消费');
+  if(!account.canonicalId)return Cloud.legacyPage();
+  return Cloud.commit({type:'entry',entry:{...entry,accountId:account.canonicalId}},'已存到账本');
  }
  if(!Number.isSafeInteger(amount)||amount<1)return error('请填写有效金额');
- if(e.target.id==='fund'){let g=goals[chosen];if(amount>free()||amount>g.target-g.saved)return error('金额超过未分配现金或目标缺口');g.saved+=amount;done('已划入'+g.name);for(const el of document.querySelectorAll('.screen.goal .scroll'))el.scrollTo({top:0,behavior:reduceMotion.matches?'instant':'smooth'});return}
+ if(e.target.id==='fund'){const g=goals[chosen];if(!g?.canonicalId)return Cloud.legacyPage();return Cloud.commit({type:'allocate',goalId:g.canonicalId,amount},'已划入目标专款')}
 });
 function previewSnapshot(){
  return {format:'goal-ledger-preview-v7',asOf:sourceInfo.asOf,billCount:sourceInfo.billCount,archived:sourceInfo.archived,
@@ -2110,510 +2109,143 @@ function reportMonth(){
   '<p class="note">消费含现金、餐补和信用消费，已抵扣退款。还款和转账单列。</p>')
 }
 
-// V8 owns its storage, authentication envelope and repository. No shared V2 namespace.
+// V8 renders and issues commands; the old versioned store is the source of truth.
 const Cloud=(()=>{
- const NS='goal-ledger:standalone:v8:',DATA=NS+'book',OLD=NS+'previous',LINK=NS+'connection',REVOKE=NS+'retired:',STORE=NS+'keys';
- const REPO='goal-ledger-v8-data',FILE='ledger-v8.json',MONTH=30*86400000;
- const labels={once:'仅本次',month:'30 天',manual:'直到手动锁定'};
- const uid8=()=>crypto.randomUUID(),fmt=t=>t?new Date(t).toLocaleString('zh-CN',{hour12:false}):'暂无';
- const utf8=new TextEncoder(),decode=new TextDecoder('utf-8',{fatal:true});
- const read=k=>localStorage.getItem(k),write=(k,v)=>localStorage.setItem(k,v);
- const profile=()=>JSON.parse(read(LINK)||'null');
- let p=null,session=null,remote=null,checked=false,raw=null,memoryOnly=false,localError='',restoreBase=null;
- let task=null,busy='',problem='',hint='',retry=0,expires=0,later=0,attempt=0,waiting=false,replaceToken=false;
- let snapshotRaw='',incoming=false,modeNotice='';
- const valid=t=>!!t&&typeof t.id==='string'&&(t.until===null||Number.isSafeInteger(t.until)&&t.until>Date.now());
- const connected=()=>!!session&&checked;
- const dirty=()=>!remote||remote.raw!==snapshotRaw;
- const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+ const store=localStorage, key='goal-ledger-v2', link=key+':github-v1';
+ let row=null,client=null,controller=null,pending=null, busy=false,notice='',error=false,cycle=0;
+ const today=()=>new Date().toLocaleDateString('sv-SE');
+ const legacyURL='./legacy.html#overview';
  function empty(){
-  const asOf=today();
-  const rows=[['cash','现金','cash','现金账户','red','wallet'],['meal','餐补','meal','福利账户','lilac','meal'],['line0','信用卡','debt','信用卡','coal','card'],['line1','花呗','debt','信用账户','blue','ali'],['line2','美团','debt','信用账户','violet','card']];
-  return {format:'goal-ledger-preview-v7',asOf,billCount:0,archived:0,accounts:rows.map(([id,name,kind,desc,skin,mark])=>({id,name,kind,opening:0,desc,skin,mark,...(kind==='debt'?{enabled:true,statementDay:1,dueDay:15,cycles:{},creditLeft:0}:{})})),records:[],bills:[],goals:[],budget:0,cutoff:asDay(asOf)+30,payday:false,movements:[],removed:[]}
+  return {format:'goal-ledger-preview-v7',asOf:today(),accounts:[{id:'cash',name:'现金',kind:'cash',opening:0,desc:'现金账户',skin:'red',mark:'wallet'}],records:[],bills:[],goals:[],budget:0,cutoff:asDay(today())+30,payday:false,billCount:0,archived:0,movements:[],removed:[]};
  }
- function rollDate(){
-  const d=asDay(today());
-  if(d>now){now=d;if(!payday&&cutoff<=now)cutoff=now+30}
+ function read(){
+  row=Compat.readCanonical(store);
+  loadLedger(row.state?{...projectLedger(row.state,today()),format:'goal-ledger-preview-v7',movements:[],removed:[]}:empty());
+  return row;
  }
- function load(v){
-  loadLedger(v);snapshotRaw=JSON.stringify(previewSnapshot());rollDate();
-  day=reminders().find(x=>x.d!=null)?.d??now;
-  pick=now;month=reportAt=monthOf(now)
- }
- function hasData(v){return !!(v.records.length||v.movements.length||v.goals.length||v.bills.length||v.accounts.some(a=>a.opening))}
- function localLabel(){return localError||(memoryOnly?'仅本页有效 · 请导出备份':raw?'已保存到本机':'本机账本')}
- function save(replacing=false){
-  const draft=previewSnapshot();
-  const unchanged=JSON.stringify(draft)===snapshotRaw;
-  if(!replacing&&unchanged)return !localError;
-  draft.asOf=isoDate(now);
-  if(replacing)draft.asOf=sourceInfo.asOf;
-  try{
-   if(localError||memoryOnly||read(DATA)!==raw)throw Error();
-   const next=JSON.stringify(checkPreview(draft));
-   write(DATA,next);raw=snapshotRaw=next;sourceInfo.asOf=draft.asOf;
-   paint();queueSync();return true
-  }catch{
-   localError=localError||'未保存，存储异常或其他页有改动，请先导出本页';
-   clearTimeout(later);paint();return false
-  }
- }
- function syncLocal(){
-  if(memoryOnly||localError)return;
-  try{
-   const value=read(DATA);
-   if(value===raw){incoming=false;return}
-   if(dlg.open&&!dlg.querySelector('#cloud8')){incoming=true;paint();return}
-   if(!value){localError='本机账本已移除，已停止同步，请导出或刷新';paint();return}
-   load(checkPreview(JSON.parse(value)));raw=value;incoming=false;draw();paint()
-  }catch{localError='本机数据异常，已停止同步';paint()}
- }
- function replace(view,message,source=false){
-  if(localError||memoryOnly||(!source&&restoreBase!==raw)||read(DATA)!==raw){msg('本机数据已变化，请重新核对');return false}
-  if(!source)stopWork();
-  try{
-   if(raw)write(OLD,raw);
-   if(p)update({auto:false,base:source?remote.sha:null});
-   const before=snapshotRaw;
-   load(JSON.parse(JSON.stringify(view)));
-   if(!save(true)){load(checkPreview(JSON.parse(before)));draw();throw Error()}
-   dlg.close();draw();msg(message);
-   if(!source&&session)queueMicrotask(()=>run('check'));
-   return true
-  }catch{problem='未能安全替换本机账本，请检查存储空间';paint();msg(problem);return false}
- }
- function previous(){
-  try{
-   const value=checkPreview(JSON.parse(read(OLD)));
-   if(confirm('恢复上一次替换前的本机账本？当前版本会保留为副本，自动上传会暂停。')){restoreBase=raw;replace(value,'已恢复本机副本')}
-  }catch{msg('无法读取这份本机副本')}
- }
- function previousButton(){try{return read(OLD)?act('恢复替换前的本机副本','previousLocal',true):''}catch{return ''}}
- function bytes(v){return Uint8Array.from(atob(v),x=>x.charCodeAt(0))}
- function b64(v){let out='';for(let i=0;i<v.length;i+=8192)out+=String.fromCharCode(...v.subarray(i,i+8192));return btoa(out)}
- class Fault extends Error{constructor(code,msg){super(msg);this.code=code}}
- function fail(code,msg){throw new Fault(code,msg)}
- const stopped=()=>fail('cancel','操作已取消');
- const offline=()=>fail('offline','网络暂不可用，将自动重试');
- async function passwordKey(pass){
-  if(!crypto?.subtle||!crypto.randomUUID)fail('input','请通过 HTTPS 或 localhost 打开，以使用安全连接');
-  if(pass.trim().length<12)fail('input','请使用至少 12 个字符的独立备份密码');
-  return crypto.subtle.importKey('raw',utf8.encode(pass),'PBKDF2',false,['deriveKey'])
- }
- async function derive(key,salt){
-  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt},key,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
- }
- const aad=purpose=>utf8.encode(NS+purpose);
- async function seal(key,text,purpose){
-  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
-  const plain=utf8.encode(text);
-  if(plain.length>5000000)fail('data','数据超过 5 MB，请先导出本地备份');
-  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad(purpose)},await derive(key,salt),plain);
-  return {v:1,salt:b64(salt),iv:b64(iv),ciphertext:b64(new Uint8Array(data))}
- }
- async function unseal(key,box,purpose){
-  try{
-   const salt=bytes(box.salt),iv=bytes(box.iv);
-   if(box.v!==1||salt.length!==16||iv.length!==12||box.ciphertext.length>6700000)throw Error();
-   const data=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:aad(purpose)},await derive(key,salt),bytes(box.ciphertext));
-   return decode.decode(data)
-  }catch{fail('decrypt',purpose==='token'?'解锁失败，请检查备份密码或更换令牌':'备份密码不符或云端文件损坏，未覆盖任何数据')}
- }
- function vault(mode,op){
-  return new Promise((resolve,reject)=>{
-   const open=indexedDB.open(STORE,1);let expired=false;
-   const timer=setTimeout(()=>{expired=true;reject(Error())},5000);
-   const error=()=>{clearTimeout(timer);reject(Error())};
-   open.onupgradeneeded=()=>open.result.createObjectStore('keys');
-   open.onerror=error;open.onblocked=error;
-   open.onsuccess=()=>{
-    const db=open.result;
-    try{
-     if(expired)return;
-     const tx=db.transaction('keys',mode);tx.onabort=error;
-     const req=op(tx.objectStore('keys'));
-     tx.oncomplete=()=>{clearTimeout(timer);resolve(req.result)}
-    }catch{error()}finally{db.close()}
-   }
-  })
- }
- async function retire(t){
-  if(!t)return;
-  try{write(REVOKE+t.id,'1')}catch{}
-  try{await vault('readwrite',s=>s.delete(t.id));localStorage.removeItem(REVOKE+t.id)}catch{}
- }
- async function recoverKey(t,testing=false){
-  try{
-   const rec=await vault('readonly',s=>s.get(t.id));
-   if(valid(t)&&(testing||!read(REVOKE+t.id))&&rec.until===t.until&&rec.key.extractable===false&&rec.key.algorithm.name==='PBKDF2'&&rec.key.usages.includes('deriveKey'))return rec.key
-  }catch{}
-  fail('lost','本机密钥不可用，请重新输入备份密码')
- }
- async function persist(key,mode){
-  const t={id:uid8(),until:mode==='month'?Date.now()+MONTH:null};
-  try{
-   write(REVOKE+t.id,'1');
-   await vault('readwrite',s=>s.add({key,until:t.until},t.id));
-   await recoverKey(t,true);return t
-  }catch{void retire(t);return null}
- }
- function update(delta){
-  if(!p||(!memoryOnly&&profile()?.auth!==p.auth))stopped();
-  const next={...p,...delta};
-  if(!memoryOnly)write(LINK,JSON.stringify(next));
-  p=next
- }
- function stopWork(){
-  task?.abort();task=null;busy='';waiting=false;clearTimeout(retry);clearTimeout(later)
- }
- function drop(){
-  stopWork();session=null;remote=null;checked=false;replaceToken=false;attempt=0;clearTimeout(expires);
-  problem=hint=modeNotice=''
- }
- function lock(forget=false,why='',invalid=false){
-  drop();
-  let old=p;
-  try{
-   if(!memoryOnly)old=profile();
-   if(old?.trust)try{write(REVOKE+old.trust.id,'1')}catch{}
-   p=forget||!old?null:{...old,auth:uid8(),trust:null,box:invalid?null:old.box};
-   if(!memoryOnly){
-    if(p){try{write(LINK,JSON.stringify(p))}catch{localStorage.removeItem(LINK);p=null}}
-    else localStorage.removeItem(LINK)
-   }
-   hint=forget?'已忘记本机连接，账本已保留':'已手动锁定';
-   problem=why
-  }catch{p=null;problem='存储异常，无法确认本机授权已撤销'}
-  void retire(old?.trust);paint(true)
- }
- function arm(){
-  clearTimeout(expires);
-  if(!p?.trust)return;
-  if(!valid(p.trust)){lock(false,'30 天授权已到期，请重新解锁');return}
-  if(p.trust.until!==null)expires=setTimeout(arm,Math.min(86400000,Math.max(1,p.trust.until-Date.now())))
- }
-
- function guard(job,auth){
-  if(task!==job||job.signal.aborted)stopped();
-  if(!memoryOnly&&profile()?.auth!==auth)stopped();
-  if(p?.trust&&(!valid(p.trust)||read(REVOKE+p.trust.id)))fail('lost','授权已失效，请重新解锁')
- }
- function sha(s){if(typeof s!=='string'||!/^[0-9a-f]{40}$/.test(s))fail('data','无法核验云端版本');return s}
- async function request(c,path,put){
-  c.check();
-  const ctl=new AbortController(),abort=()=>ctl.abort(),timer=setTimeout(abort,25000);
-  c.signal.addEventListener('abort',abort,{once:true});
-  try{
-   const r=await fetch('https://api.github.com'+path,{
-    method:put?'PUT':'GET',signal:ctl.signal,redirect:'error',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',
-    headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json',...(put?{'Content-Type':'application/json'}:{})},
-    body:put?JSON.stringify(put):undefined
-   });
-   c.check();
-   if(r.status===401)fail('invalid','令牌已失效，请使用新令牌重新授权');
-   if(r.status===429||r.status>=500||r.status===408||r.status===403&&(r.headers.get('x-ratelimit-remaining')==='0'||r.headers.has('retry-after')))offline();
-   if(r.status===403||r.status===404)fail('access','无法访问专用私有仓库，请核对权限和 main 分支，再重新授权');
-   if(r.status===409||r.status===422)fail('conflict','云端已更新，已暂停上传，请重新核对');
-   if(!r.ok)fail('data','云端请求未完成，请核对仓库设置');
-   const txt=await r.text();c.check();
-   if(txt.length>11000000)fail('data','云端文件超出读取上限');
-   return JSON.parse(txt)
-  }catch(e){if(c.signal.aborted)stopped();if(ctl.signal.aborted||e instanceof TypeError)offline();throw e}
-  finally{clearTimeout(timer);c.signal.removeEventListener('abort',abort)}
- }
- async function identify(c){
-  const user=await request(c,'/user');
-  if(!/^[a-zA-Z0-9-]{1,39}$/.test(user.login)||!Number.isSafeInteger(user.id))fail('access','无法核验 GitHub 身份');
-  const repo=user.login+'/'+REPO;
-  if(p&&(p.user!==user.id||p.repo!==repo))fail('account','账号与本机配置不符，需要换账号请先忘记连接');
-  const base='/repos/'+repo,r=await request(c,base);
-  if(!r.private||r.visibility!=='private'||r.archived||r.disabled||r.full_name!==repo||r.owner?.id!==user.id||r.default_branch!=='main'||!Number.isSafeInteger(r.id)||r.permissions?.push===false||(p&&p.id!==r.id))
-   fail('access','请核对本人私有仓库、main 分支和读写权限');
-  return {user:user.id,repo,id:r.id,base}
- }
- async function inspect(c,who){
-  const ref=await request(c,who.base+'/git/ref/heads/main'),head=sha(ref.object?.sha);
-  const list=await request(c,who.base+'/contents?ref='+head);
-  if(!Array.isArray(list)||list.length>=1000)fail('data','无法完整核对云端文件清单');
-  const file=list.find(x=>x.path===FILE);
-  if(!file)return null;
-  if(file.type!=='file'||file.size>6900000||file.submodule_git_url)fail('data','云端备份结构异常');
-  const hash=sha(file.sha);
-  if(remote?.sha===hash&&session?.key===c.key)return remote;
-  const blob=await request(c,who.base+'/git/blobs/'+hash);
-  if(blob.encoding!=='base64'||blob.sha!==hash)fail('data','无法核对备份文件');
-  const box=JSON.parse(decode.decode(bytes(blob.content)));
-  const data=JSON.parse(await unseal(c.key,box,'ledger:'+who.id));
-  if(!Number.isSafeInteger(data.updated)||!data.updated)fail('data','备份时间无效');
-  const view=checkPreview(data.view);
-  return {sha:hash,raw:JSON.stringify(view),updated:data.updated,count:view.records.length}
- }
- async function upload(c,who,expected,local,auto){
-  if(!raw||local!==raw||!hasData(JSON.parse(local)))fail('data','空账本不会上传，请先记一笔或导入账本');
-  const updated=Date.now(),box=await seal(c.key,JSON.stringify({view:JSON.parse(local),updated}),'ledger:'+who.id);
-  const content=b64(utf8.encode(JSON.stringify(box)));
-  c.check();
-  const current=await identify(c),r=await inspect(c,current);
-  if(current.id!==who.id||r?.sha!==expected)fail('conflict','云端版本已变化，已暂停上传，请重新核对');
-  const latest=profile();
-  if(local!==read(DATA)||local!==raw||localError||incoming||auto&&(!latest.auto||latest.base!==expected))fail('edit','本机账本或设置已更新，将重新核对');
-  c.check();
-  const res=await request(c,who.base+'/contents/'+FILE,{message:'Save encrypted ledger',content,branch:'main',...(expected?{sha:expected}:{})});
-  c.check();
-  remote={sha:sha(res.content?.sha),raw:local,updated,count:JSON.parse(local).records.length};
-  update({base:remote.sha,last:updated});
-  checked=true;hint='加密备份已更新'
- }
- function canAuto(){return !memoryOnly&&!localError&&!incoming&&connected()&&!!remote&&!!raw&&p?.base===remote.sha}
- function queueSync(){
-  clearTimeout(later);
-  if(!task&&!waiting&&canAuto()&&p.auto&&dirty()&&!problem&&navigator.onLine)later=setTimeout(()=>run('auto'),700)
- }
- function reconnect(){
-  clearTimeout(retry);
-  if(!session&&!p?.trust)return;
-  waiting=true;checked=false;
-  if(navigator.onLine)retry=setTimeout(()=>run('check'),Math.min(60000,2500*Math.pow(2,Math.min(attempt++,5))));
-  paint()
- }
- async function run(kind,input=null){
-  if(task||(!input&&!session&&!p?.trust))return;
-  if(!navigator.onLine){if(input){problem='请联网后再认证';paint()}else reconnect();return}
-  const job=new AbortController(),manual=!!input,auto=kind==='auto',prior=p?.auth,local=raw;
-  const approved=remote?.sha;let auth=prior,created=null;
-  const check=()=>guard(job,auth);
-  task=job;clearTimeout(retry);clearTimeout(later);waiting=false;problem=hint='';
-  busy=manual?'正在验证身份':kind==='pull'?'正在核对云端备份':kind==='push'||auto?'正在同步':'正在核对连接';
-  paint();
-  async function work(){
-   check();
-   if(auto&&(!dirty()||!profile()?.auto||localError||incoming))return;
-   const key=manual?await passwordKey(input.pass):session?.key||await recoverKey(p.trust);
-   check();
-   const token=input?.token||session?.token||await unseal(key,p?.box,'token');
-   if(!/^github_pat_[a-zA-Z0-9_]{8,}$/.test(token))fail('input','请填写 GitHub 细粒度令牌');
-   const c={signal:job.signal,check,key,token};
-   const who=await identify(c),latest=await inspect(c,who);
-   check();
-   if(manual){
-    const box=input.remember||input.mode!=='once'?await seal(key,token,'token'):null;
-    check();
-    if(input.mode!=='once'&&!memoryOnly)created=await persist(key,input.mode);
-    check();
-    const next={id:who.id,user:who.user,repo:who.repo,auth:uid8(),base:p?.base||null,auto:p?.auto===true,last:p?.last||0,box:created||input.remember?box:null,trust:created};
-    const old=p?.trust;
-    try{
-     if(!memoryOnly){
-      if(created)localStorage.removeItem(REVOKE+created.id);
-      write(LINK,JSON.stringify(next))
-     }
-    }catch{
-     if(old)throw Error();
-     memoryOnly=true;next.trust=null;next.auto=false;next.box=null
-    }
-    if(next.trust)created=null;
-    p=next;auth=p.auth;replaceToken=false;void retire(old);
-    modeNotice=input.mode!=='once'&&!p.trust?'此浏览器无法保存免密密钥，已降级为仅本次。':'';
-    arm();check()
-   }
-   checked=true;waiting=false;session={key,token};remote=latest;attempt=0;
-   if(!memoryOnly)p=profile();
-   // A missing book can indicate partial eviction. A new local edit must never
-   // look like a continuation of the last synced version in that case.
-   if((!raw||localError)&&!memoryOnly&&(p.auto||p.base))update({auto:false,base:null});
-   if(kind==='push'||kind==='pull'||auto&&dirty()){
-    if(approved!==latest?.sha||local!==raw||read(DATA)!==local||incoming||localError)fail('conflict','版本有变动，请重新核对后再操作');
-   }
-   if(kind==='pull'){
-    if(!latest)fail('data','云端没有可恢复的备份');
-    if(!replace(JSON.parse(latest.raw),'已恢复云端账本，自动上传已关闭',true))fail('data','恢复已取消，本机账本未被替换');
-    update({last:Date.now()});return
-   }
-   if(!dirty()){
-    if(!memoryOnly&&raw&&!localError&&raw===read(DATA)&&(p.base!==remote.sha||p.last!==remote.updated))update({base:remote.sha,last:remote.updated});
-    return
-   }
-   if(p.base!==latest?.sha&&p.auto)update({auto:false});
-   if(kind==='push'||auto){
-    if(auto&&(!p.auto||p.base!==latest?.sha))return;
-    await upload(c,who,latest?.sha,local,auto)
-   }
-  }
-  try{
-   if(navigator.locks?.request)await navigator.locks.request(NS+'work',{signal:job.signal},work);
-   else await work()
-  }catch(e){
-   if(job.signal.aborted||task!==job)return;
-   const code=e.code,msg=e instanceof Fault?e.message:'核验未完成，请检查账户、备份格式和本机存储';
-   if(code==='cancel'){drop();reconcile();return}
-   if(code==='offline'&&!manual){reconnect();return}
-   if(['lost','invalid','access','account','decrypt'].includes(code)&&!manual){
-    lock(false,msg,code==='invalid');return
-   }
-   if(code==='edit'){hint=msg;return}
-   problem=msg;
-   if(!manual){
-    checked=false;
-    if(p?.auto)try{update({auto:false})}catch{}
-   }
-  }finally{
-   if(created)void retire(created);
-   if(task===job){task=null;busy='';paint(true);queueSync()}
-  }
- }
-
- function reconcile(wake=false){
-  if(memoryOnly){if(wake&&session&&!task)run('check');return}
-  try{
-   const next=profile();
-   if(next?.auth!==p?.auth){
-    drop();p=next;paint(true)
-   }else if(p)p=next;
-   if(p?.trust&&!valid(p.trust)){lock(false,'30 天授权已到期，请重新解锁');return}
-   if(p?.trust&&read(REVOKE+p.trust.id)){lock(false,'上次授权已撤销，请重新解锁');return}
-   arm();syncLocal();paint();
-   if(!task&&(p?.trust||session)&&(!session||wake||waiting))run('check');
-   else queueSync()
-  }catch{drop();p=null;problem='无法读取本机连接配置，请检查浏览器存储';paint(true)}
+ function refreshing(){
+  try{read();draw()}catch(e){error=true;notice=e.message;syncPanel()}
  }
  function start(){
-  try{
-   const key=NS+'test';write(key,'1');localStorage.removeItem(key)
-  }catch{memoryOnly=true}
-  try{
-   raw=memoryOnly?null:read(DATA);
-   load(raw?checkPreview(JSON.parse(raw)):empty())
-  }catch{load(empty());localError='原账本读取失败，已保留原件并停止写入'}
-  if(!memoryOnly)try{
-   p=profile();
-   if(p&&(!p.auth||typeof p.repo!=='string'||!Number.isSafeInteger(p.id)||!Number.isSafeInteger(p.user)))throw Error();
-   if((!raw||localError)&&p&&(p.auto||p.base))update({auto:false,base:null});
-   for(const k of Object.keys(localStorage))if(k.startsWith(REVOKE))void retire({id:k.slice(REVOKE.length)})
-  }catch{p=null;problem='连接配置异常，请忘记后重新授权'}
+  try{read()}catch(e){error=true;notice=e.message;loadLedger(empty())}
   window.addEventListener('storage',e=>{
-   if(e.key===LINK||e.key===null){
-    const before=p?.base;
-    reconcile();
-    if(before!==p?.base&&session&&remote?.sha!==p?.base&&!task)run('check')
-   }else if(e.key===DATA){syncLocal();queueSync()}
-   else if(p?.trust&&e.key===REVOKE+p.trust.id&&e.newValue){drop();reconcile()}
+   if(e.key===link||e.key===null){controller?.abort();client=null;pending=null;}
+   if((e.key===key||e.key===null)&&!dlg.open)refreshing();
+   syncPanel();
   });
-  window.addEventListener('offline',()=>{
-   if(task||session||p?.trust){stopWork();reconnect();paint(true)}
-  });
-  window.addEventListener('online',()=>reconcile(true));
-  window.addEventListener('pageshow',e=>reconcile(e.persisted));
-  window.addEventListener('pagehide',()=>{if(task||session){stopWork();checked=false}});
-  document.addEventListener('visibilitychange',()=>{
-   if(document.hidden){arm();return}
-   rollDate();reconcile(true)
-  });
-  queueMicrotask(()=>reconcile())
+  window.addEventListener('online',()=>{if(client&&Compat.readConnection(store)?.auto)syncAuto();else resume()});
+  window.addEventListener('pageshow',e=>{if(e.persisted&&!dlg.open)refreshing();resume()});
+  queueMicrotask(resume);
  }
- function state(){
-  if(localError)return ['red',localError];
-  if(incoming)return ['red','其他页面有变动，关闭弹窗后核对'];
-  if(busy)return ['amber',busy];
-  if(problem)return ['red',problem];
-  if(waiting||!navigator.onLine&&(p?.trust||session))return ['amber',navigator.onLine?'网络暂不可用，将自动重试':'正在等待网络，联网后自动恢复'];
-  if(!session)return p?.trust?['amber','准备恢复连接']:['red',hint||(p?'连接已锁定，请重新解锁':'尚未连接')];
-  if(!checked)return ['amber','等待核对'];
-  if(!remote)return ['amber','已连接，等待首次上传'];
-  if(!dirty())return ['green','已连接，数据已同步'];
-  if(p?.base!==remote.sha)return ['amber','云端与本机版本不同，请核对后选择'];
-  return ['amber',p.auto?'有更改待同步':'有更改待上传，自动上传已关闭']
+ function localLabel(){return error?'旧账本无法读取':row?.state?'使用原账本':'等待连接或恢复旧账本'}
+ function exportOldV8(){
+  const raw=store.getItem('goal-ledger:standalone:v8:book');
+  if(!raw)return msg('未发现独立 V8 本地数据');
+  const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='独立V8账本-本机副本.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
  }
- function lamp(){const [color,label]=state();return '<i class="signal8" role="img" data-color="'+color+'" aria-label="'+esc(label)+'"></i>'}
- const button=(key,title,kind='')=>'<button type="button" class="action8 '+kind+'" data-cloud="'+key+'">'+title+'</button>';
- const timeMode=()=>p?.trust?p.trust.until===null?'manual':'month':'once';
+ function legacyPage(){
+  modal('原账本完整功能','<p class="note">高级账单和账户编辑仍用同一份原账本，不会生成第二份数据。完成后从旧版顶部的「返回 V8」回到这里。</p><a class="primary" href="'+legacyURL+'">打开原账本工具</a>'+act('取消','close',true));
+ }
  function panel(){
-  return '<details id="cloud8"><summary><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19h12a5 5 0 0 0 1-9.9A7.4 7.4 0 0 0 5 10a4.6 4.6 0 0 0 1 9Z"/></svg>云端备份</span>'+lamp()+icon('down')+'</summary><section><div id="sync8" role="status" aria-live="polite"></div><div id="session8"></div></section></details>'
+  const p=client?.profile,s=pending?.preview;
+  let local=row?.state;
+  return '<div id="canonical-cloud">'+
+   '<p class="note">使用原私有仓库 <strong>goal-ledger-data</strong>，不改备份格式。连接只读取；恢复或上传需要你确认。</p>'+
+   (notice?'<p role="status" class="'+(error?'bad':'note')+'">'+esc(notice)+'</p>':'')+
+   (client?'<p>已连接原仓库'+(s?' · 云端 '+s.state.entries.length+' 笔 · '+esc(new Date(s.updated).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'})):' · 云端无备份')+'</p>'+
+    (s?act('核对并恢复云端账本','compatRestore',true):'')+
+    (local?'<label class="field"><input id="compat-share" type="checkbox" '+(p?.share?'checked':'')+'> 更新小D财务摘要（仓库内明文）</label>'+act('核对并上传原账本','compatPush')+
+    (p?.auto?act('关闭自动备份','compatAuto',true):act('开启自动备份','compatAuto',true)):'')+
+    act('刷新云端状态','compatRefresh',true)+act('锁定连接','compatLock',true)+act('忘记本机授权','compatForget',true):
+    '<form id="connect8"><label class="field">GitHub 细粒度令牌<input name="token" type="password" autocomplete="off" placeholder="已加密记住时可留空"></label><label class="field">备份密码<input name="password" type="password" autocomplete="off" required></label><label class="field">在此设备保持连接<select name="mode"><option value="once">仅本次</option><option value="month">30 天</option><option value="manual">直到手动锁定</option></select></label><button class="primary" '+(busy?'disabled':'')+'>'+ (busy?'正在核对…':'连接旧仓库')+'</button></form>')+
+   '<p class="note">本机旧账本 '+(local?.entries.length??0)+' 笔。</p>'+act('打开原账本完整工具','legacy',true)+
+   (store.getItem('goal-ledger:standalone:v8:book')?act('导出独立 V8 数据副本','legacyExport',true):'')+'</div>';
  }
- function credentials(){
-  const remembered=p?.box&&!replaceToken;
-  return '<form id="connect8" method="post" autocomplete="off">'+
-   (remembered?'':'<p>使用本人已初始化 main 分支的私有仓库 <b>'+REPO+'</b>。细粒度令牌仅授予该仓库 Contents 读写权限。</p><label>GitHub 细粒度令牌<input name="token" type="password" autocomplete="off" required placeholder="github_pat_…" maxlength="512"></label>')+
-   '<label>备份密码<input type="password" name="pass" autocomplete="off" required minlength="12" maxlength="512" placeholder="独立密码，至少 12 个字符"></label>'+
-   (remembered?'':'<label>再次输入备份密码<input type="password" name="repeat" autocomplete="off" required minlength="12" maxlength="512" placeholder="请妥善保存，遗失后无法恢复"></label>')+
-   '<fieldset><legend>在此设备保持连接</legend><div class="modes8">'+
-    Object.entries(labels).map(([v,text])=>'<label><input type="radio" name="duration" value="'+v+'" '+(v==='once'?'checked':'')+'><span>'+text+'</span></label>').join('')+'</div></fieldset>'+
-   '<p data-warning hidden>仅在自己的设备上开启。能使用此浏览器的人也能访问已连接的内容。同源页面也可能调用本机密钥。</p>'+
-   (remembered||memoryOnly?'':'<label class="check8" data-remember><input name="remember" type="checkbox">在本机加密记住令牌</label>')+
-   '<button class="action8 dark8" type="submit">'+(remembered?'解锁云端备份':'连接私有仓库')+'</button>'+
-   (remembered?button('newtoken','更换令牌'):p?.box?button('saved','使用已记住的令牌'):'')+'</form>'
+ function syncPanel(){if(dlg.querySelector('#canonical-cloud'))modal('备份与恢复',panel());}
+ function say(message,isError=false){notice=message;error=isError;syncPanel();}
+ async function connect(input){
+  if(busy||input.resume&&client)return;
+  busy=true;error=false;
+  controller?.abort();const job=new AbortController();controller=job;
+  try{
+   const result=await Compat.connectCanonical(store,input,job.signal);
+   const check=await Compat.previewCanonicalCloud(store,result.cloud);
+   if(job.signal.aborted||controller!==job)return;
+   client=result;pending=check;
+   say(result.downgraded?'此设备无法保存长期授权，本次连接仍可使用。':'已核对原仓库。未写入云端。');
+  }catch(e){if(!job.signal.aborted&&!input.resume)say(e.message||'连接失败，账本保持原样。',true)}
+  finally{busy=false;syncPanel()}
  }
- function content(){
-  let html='';
-  if(!session&&!p?.trust&&!task)html=credentials();
-  if(session&&!task&&navigator.onLine&&!waiting){
-   if(checked){
-    html+='<p class="compare8"><span>本机 <b>'+records.length+' 笔</b></span><span>云端 <b>'+(remote?remote.count+' 笔':'暂无备份')+'</b></span></p>';
-    if(remote)html+='<p>云端版本时间　'+fmt(remote.updated)+'</p>';
-    if(!memoryOnly&&!localError&&!incoming){
-     if(dirty()&&raw&&hasData(previewSnapshot()))html+=button('push','上传加密备份','dark8');
-     if(remote&&dirty())html+=button('pull','恢复云端备份');
-     if(canAuto())html+='<label class="check8"><input type="checkbox" name="auto8" '+(p.auto?'checked':'')+'>更改后自动上传</label>';
-     else html+='<p>首次上传或恢复后可开启自动上传。</p>'
-    }
+ function resume(){try{if(!client&&Compat.readConnection(store)?.trust)void connect({resume:true})}catch{}}
+ async function login(form){
+  const f=new FormData(form),input={token:String(f.get('token')||''),password:String(f.get('password')||''),mode:String(f.get('mode')||'once')};
+  form.reset();return connect(input);
+ }
+ async function syncAuto(){
+  if(busy||!client||!pending||!navigator.onLine)return;
+  const profile=Compat.readConnection(store);
+  if(!profile?.auto||profile.head!==pending.remote.head)return;
+  const current=Compat.readCanonical(store);
+  if(!current.state||JSON.stringify(pending.preview?.state)===JSON.stringify(current.state))return;
+  busy=true;
+  try{
+   const result=await Compat.publishCanonicalCloud(store,client.cloud,current,pending.remote.head,profile.share,true);
+   client.profile=Compat.updateConnection(store,client.profile,{head:result.head});
+   pending=await Compat.previewCanonicalCloud(store,client.cloud);
+   say('原账本已自动备份。');
+  }catch(e){try{client.profile=Compat.updateConnection(store,client.profile,{auto:false})}catch{}say('自动备份已暂停：'+e.message,true)}
+  finally{busy=false;syncPanel()}
+ }
+ async function commit(op,message){
+  if(!row?.state){modal('先恢复原账本',act('连接旧仓库','importData'));return}
+  try{
+   if(dlg.querySelector('button[type=submit]'))dlg.querySelector('button[type=submit]').disabled=true;
+   await Compat.commitCanonical(store,row,op);
+   if(dlg.open)dlg.close();
+   refreshing();msg(message);clearTimeout(cycle);cycle=setTimeout(syncAuto,700);
+  }catch(e){if(dlg.open){const bad=dlg.querySelector('.bad');if(bad)bad.textContent=e.message;else msg(e.message)}else msg(e.message);}
+  finally{if(dlg.querySelector('button[type=submit]'))dlg.querySelector('button[type=submit]').disabled=false;}
+ }
+ async function action(name){
+  if(name==='importData'){modal('备份与恢复',panel());resume();return}
+  if(name==='legacy'){location.assign(legacyURL);return}
+  if(name==='legacyExport')return exportOldV8();
+  if(busy||!client)return;
+  const share=dlg.querySelector('#compat-share')?.checked??client.profile.share;
+  busy=true;
+  try{
+   if(name==='compatRefresh'){pending=await Compat.previewCanonicalCloud(store,client.cloud);say('已重新核对云端。');}
+   if(name==='compatRestore'&&pending?.preview){
+    const localCount=pending.local.state?.entries.length??0;
+    if(!confirm('用云端原账本恢复本机？本机 '+localCount+' 笔将先留副本，自动备份会关闭。'))return;
+    client.profile=Compat.updateConnection(store,client.profile,{auto:false});
+    await Compat.restoreCanonicalCloud(store,client.cloud,pending,true);
+    client.profile=Compat.updateConnection(store,client.profile,{head:pending.remote.head});
+    refreshing();pending=await Compat.previewCanonicalCloud(store,client.cloud);say('已恢复原账本；自动备份保持关闭。');
    }
-   html+=button('refresh','重新核对云端')
-  }
-  if(memoryOnly)html+='<p>本机存储不可用，仅本页有效。请用本地导出保留记录。</p>';
-  if(session||p?.trust||task)html+=button('lock',task?'取消并锁定':'手动锁定','lock8');
-  if(p||!session&&problem&&!memoryOnly)html+=button('forget','忘记本机连接','danger8');
-  return html
+   if(name==='compatPush'){
+    const local=Compat.readCanonical(store);
+    if(!pending||!local.state?.entries.length)throw Error('空账本不能覆盖云端。请先恢复或核对原始账本。');
+    if(pending.remote.backup&&client.profile.head!==pending.remote.head)throw Error('云端版本尚未核对。先恢复这份备份，或使用原账本工具核对。');
+    if(!confirm('将本机原账本上传？'+(share?'同时更新小D摘要。':'不发布小D摘要；旧摘要如存在，会按原版规则取消分享。')))return;
+    const res=await Compat.publishCanonicalCloud(store,client.cloud,local,pending.remote.head,share,true);
+    client.profile=Compat.updateConnection(store,client.profile,{head:res.head,share});pending=await Compat.previewCanonicalCloud(store,client.cloud);say('原账本备份已更新。');
+   }
+   if(name==='compatAuto'){
+    const next=!client.profile.auto;
+    if(next&&(!pending?.preview||client.profile.head!==pending.remote.head||JSON.stringify(Compat.readCanonical(store).state)!==JSON.stringify(pending.preview.state)))throw Error('请先让本机与云端版本一致，再开启自动备份。');
+    if(!next||confirm('开启后，将沿用当前已经确认的小D摘要分享设置，仅在版本未冲突时自动上传。'))client.profile=Compat.updateConnection(store,client.profile,{auto:next});
+   }
+   if(name==='compatLock'||name==='compatForget'){
+    await Compat.lockCanonical(store,name==='compatForget');controller?.abort();client=null;pending=null;say('已锁定。账本数据未改动。');
+   }
+  }catch(e){say(e.message||'操作未完成。',true)}
+  finally{busy=false;syncPanel()}
  }
- function paint(force=false){
-  const [color,label]=state();
-  for(const dot of document.querySelectorAll('.signal8')){dot.dataset.color=color;dot.setAttribute('aria-label',label)}
-  for(const el of document.querySelectorAll('[data-local-state]'))el.textContent=localLabel();
-  const status=dlg.querySelector('#sync8'),body=dlg.querySelector('#session8');
-  if(!status||!body||!dlg.open)return;
-  const expiry=p?.trust?(p.trust.until===null?'直到手动锁定':fmt(p.trust.until)):'无免密授权';
-  status.innerHTML='<strong data-color="'+color+'">'+esc(label)+'</strong>'+
-   (p?'<span class="repo8">'+esc(p.repo)+'</span>':'')+
-   '<dl><dt>保持连接</dt><dd>'+labels[timeMode()]+'</dd><dt>授权到期</dt><dd>'+expiry+'</dd><dt>上次同步</dt><dd>'+fmt(p?.last)+'</dd></dl>'+
-   (modeNotice?'<p class="note8">'+modeNotice+'</p>':'');
-  if(!force&&body.querySelector('#connect8')&&!task&&!session&&!p?.trust)return;
-  body.innerHTML=content()
- }
- function login(form){
-  if(task)return;
-  const f=new FormData(form),pass=f.get('pass'),token=String(f.get('token')||'').trim();
-  if(f.has('repeat')&&pass!==f.get('repeat')){problem='两次备份密码不一致';paint();form.elements.repeat.focus();return}
-  if(!navigator.onLine){problem='请联网后再认证';paint();return}
-  const options={mode:f.get('duration'),token,pass,remember:f.has('remember')||!f.has('token')};
-  form.reset();run('connect',options)
- }
- dlg.addEventListener('change',e=>{
-  if(e.target.name==='duration'){
-   const once=e.target.value==='once',f=e.target.form,remember=f.querySelector('[data-remember]');
-   f.querySelector('[data-warning]').hidden=once;
-   if(remember)remember.hidden=!once
-  }
-  if(e.target.name==='auto8'&&canAuto()&&!task){
-   try{update({auto:e.target.checked});paint();queueSync()}catch{problem='未能保存自动上传设置';paint(true)}
-  }
- });
- dlg.addEventListener('click',e=>{
-  const action=e.target.closest('[data-cloud]')?.dataset.cloud;
-  if(!action)return;
-  if(action==='lock')lock();
-  else if(action==='forget'){
-   if(confirm('清除本机密钥、加密令牌和连接配置？本机账本、备份和云端文件都会保留。'))lock(true)
-  }else if(action==='newtoken'||action==='saved'){replaceToken=action==='newtoken';problem='';paint(true)}
-  else if(action==='refresh')run('check');
-  else if(action==='push'&&confirm(remote?'确认用本机账本更新云端版本？':'首次上传加密账本到专用私有仓库？'))run('push');
-  else if(action==='pull'&&confirm('用云端账本替换本机数据？将保留一份本机副本，并关闭自动上传。'))run('pull')
- });
- function closeUI(){
-  replaceToken=false;
-  if(!dlg.open&&dlg.querySelector('#cloud8'))dlg.replaceChildren();
-  if(incoming)syncLocal()
- }
- return {start,rollDate,localLabel,lamp,save,panel,paint,login,replace,previous,previousButton,closeUI,setImportBase(){restoreBase=raw}}
+ return {start,localLabel,lamp:()=>client?'green':'red',rollDate:()=>{if(!dlg.open&&today()!==sourceInfo.asOf)refreshing()},action,legacyPage,commit,login,
+  save:()=>false,closeUI:()=>{},paint:()=>{},panel,previousButton:()=>'',setImportBase:()=>{},replace:()=>false,previous:legacyPage};
 })();
 
-Cloud.start();
-$('#app').innerHTML=panes.map((p,i)=>`<section id="p${i}" data-i="${i}"></section>`).join('');draw();
+$('#app').innerHTML=panes.map((p,i)=>`<section id="p${i}" data-i="${i}"></section>`).join('');Cloud.start();draw();
 </script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script></body></html>

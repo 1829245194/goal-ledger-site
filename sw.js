@@ -1,10 +1,10 @@
-const BASE='/goal-ledger-site/',PREFIX='goal-ledger-_goal_ledger_site_-',CACHE=PREFIX+'81-3211dc3615af52',CORE=["/goal-ledger-site/","/goal-ledger-site/index.html","/goal-ledger-site/icon.svg","/goal-ledger-site/icon-192.png","/goal-ledger-site/icon-512.png","/goal-ledger-site/manifest.webmanifest"];
+const BASE='/goal-ledger-site/',PREFIX='goal-ledger-_goal_ledger_site_-',CACHE=PREFIX+'81-9a5e2013509ce8',CORE=["/goal-ledger-site/","/goal-ledger-site/index.html","/goal-ledger-site/icon.svg","/goal-ledger-site/icon-192.png","/goal-ledger-site/icon-512.png","/goal-ledger-site/manifest.webmanifest"];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await Promise.all(CORE.map(async path=>{
   const r=await fetch(path,{cache:'reload'});
   if(!r.ok)throw Error('Missing asset');
-  if((path===BASE||path===BASE+'index.html')&&!(await r.clone().text()).includes('name="app-release" content="8.1" data-shell="v8-only"'))throw Error('Inconsistent deployment');
+  if((path===BASE||path===BASE+'index.html')&&!(await r.clone().text()).includes('name="app-release" content="8.1" data-shell="v8-mobile"'))throw Error('Inconsistent deployment');
   await cache.put(path,r)
  }));
  await self.skipWaiting()

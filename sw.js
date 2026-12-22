@@ -1,4 +1,4 @@
-const BASE='/goal-ledger-site/',PREFIX='goal-ledger-_goal_ledger_site_-',CACHE=PREFIX+'81-9b7a492a4550ac',CORE=["/goal-ledger-site/","/goal-ledger-site/index.html","/goal-ledger-site/icon.svg","/goal-ledger-site/icon-192.png","/goal-ledger-site/icon-512.png","/goal-ledger-site/manifest.webmanifest"];
+const BASE='/goal-ledger-site/',PREFIX='goal-ledger-_goal_ledger_site_-',CACHE=PREFIX+'81-9da15b9eee57a3',CORE=["/goal-ledger-site/","/goal-ledger-site/index.html","/goal-ledger-site/icon.svg","/goal-ledger-site/icon-192.png","/goal-ledger-site/icon-512.png","/goal-ledger-site/manifest.webmanifest"];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await Promise.all(CORE.map(async path=>{
